@@ -895,36 +895,38 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #2C2C2C 0%, #1A1A1A 100%);
-  border: 1px solid rgba(212,175,55,0.4);
+  background: transparent;
+  border: none;
   border-radius: 12px;
-  padding: 8px 4px 10px;
-  box-shadow: 0 4px 16px rgba(0,0,0,0.15), inset 0 1px 0 rgba(212,175,55,0.15);
+  padding: 6px 2px 8px;
+  box-shadow: none;
   box-sizing: border-box;
 }
 
 .count-val {
   font-family: var(--font-display);
-  font-size: clamp(20px, 5.5vw, 28px);
+  font-size: clamp(22px, 6vw, 30px);
   font-weight: 700;
   color: var(--gold-light);
   line-height: 1.1;
   letter-spacing: 0.5px;
   text-align: center;
   font-variant-numeric: tabular-nums;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85), 0 0 18px rgba(18, 6, 12, 0.75);
   display: block;
 }
 
 .count-lbl {
   font-family: var(--font-body);
-  font-size: clamp(8px, 2.3vw, 9.5px);
+  font-size: clamp(8.5px, 2.3vw, 10px);
   font-weight: 600;
-  color: rgba(212,175,55,0.65);
+  color: var(--gold-pale);
   letter-spacing: 1.5px;
   text-transform: uppercase;
   margin-top: 3px;
   text-align: center;
   white-space: nowrap;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85);
   display: block;
 }
 
@@ -933,14 +935,15 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   align-items: center;
   justify-content: center;
   font-family: var(--font-display);
-  font-size: clamp(16px, 4.5vw, 22px);
+  font-size: clamp(18px, 4.5vw, 24px);
   font-weight: 700;
-  color: var(--gold);
-  opacity: 0.5;
+  color: var(--gold-light);
+  opacity: 0.75;
   line-height: 1;
   padding-bottom: 12px;
   margin: 0;
   flex-shrink: 0;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
   animation: blinkColon 1s step-end infinite;
 }
 
@@ -1045,6 +1048,50 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   margin-bottom: 0;
 }
 
+.family-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center 22%;
+  background-repeat: no-repeat;
+  opacity: 0.28;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.family-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(250, 246, 238, 0.38) 0%,
+    rgba(250, 246, 238, 0.16) 45%,
+    rgba(250, 246, 238, 0.48) 100%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.groom-card::before {
+  background-image: url('assets/images/GroomFamilyBackground.jpg');
+}
+
+.bride-card::before {
+  background-image: url('assets/images/BrideFamilyBackground.jpg');
+}
+
+.family-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.family-card > .family-card-accent {
+  position: absolute;
+  z-index: 2;
+}
+
 .family-card-accent {
   position: absolute;
   top: 0;
@@ -1070,11 +1117,14 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: rgba(212,175,55,0.1);
+  background: rgba(253, 251, 247, 0.84);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
   border: var(--border-gold);
   border-radius: var(--radius-pill);
   padding: 5px 14px;
   margin-bottom: 16px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
 }
 
 .family-badge-icon { font-size: 16px; }
@@ -1095,6 +1145,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   letter-spacing: 2px;
   line-height: 1;
   margin-bottom: 6px;
+  filter: drop-shadow(0 1px 6px rgba(253, 251, 247, 0.92));
 }
 
 .family-name.groom {
@@ -1115,7 +1166,9 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   font-family: var(--font-serif);
   font-size: 14px;
   font-style: italic;
-  color: var(--text-muted);
+  font-weight: 500;
+  color: var(--charcoal-light);
+  text-shadow: 0 1px 6px rgba(253, 251, 247, 0.95);
   margin-bottom: 16px;
 }
 
@@ -1125,9 +1178,12 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   justify-content: center;
   gap: 12px;
   padding: 16px;
-  background: rgba(212,175,55,0.06);
+  background: rgba(253, 251, 247, 0.80);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
   border-radius: 12px;
   border: var(--border-gold);
+  box-shadow: 0 2px 12px rgba(44, 44, 44, 0.06);
   margin-bottom: 16px;
 }
 
@@ -1173,7 +1229,9 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 .family-address {
   font-family: var(--font-body);
   font-size: 12px;
-  color: var(--text-muted);
+  font-weight: 500;
+  color: var(--charcoal-light);
+  text-shadow: 0 1px 6px rgba(253, 251, 247, 0.95);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1302,6 +1360,14 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 
 .cal-day.empty { background: transparent; }
 
+.cal-day.highlight-reception {
+  background: rgba(212, 175, 55, 0.24);
+  color: var(--gold-pale);
+  border: 1px solid rgba(212, 175, 55, 0.7);
+  font-weight: 700;
+  font-size: 13.5px;
+}
+
 .cal-day.highlight {
   background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
   color: var(--charcoal);
@@ -1309,6 +1375,41 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   font-size: 14px;
   box-shadow: 0 4px 16px rgba(212,175,55,0.5);
   animation: calHighlight 2s ease-in-out infinite;
+}
+
+.cal-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 14px;
+  padding: 10px 12px 14px;
+  border-top: 1px solid rgba(212, 175, 55, 0.16);
+  font-family: var(--font-body);
+  font-size: 11px;
+  color: var(--gold-pale);
+  letter-spacing: 0.3px;
+}
+
+.cal-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cal-legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.cal-legend-dot.reception {
+  background: rgba(212, 175, 55, 0.35);
+  border: 1px solid var(--gold);
+}
+
+.cal-legend-dot.muhurtham {
+  background: var(--gold);
 }
 
 @keyframes calHighlight {
@@ -1454,42 +1555,84 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 
 .btn-icon { font-size: 18px; }
 
-/* Venue card */
+.timeline-venue-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(212, 175, 55, 0.14);
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  color: var(--text-gold);
+  font-family: var(--font-body);
+  font-size: 11.5px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+.timeline-venue-link:hover {
+  background: rgba(212, 175, 55, 0.24);
+  border-color: var(--gold);
+  transform: translateY(-1px);
+}
+
+/* Venue cards */
+.venue-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
 .venue-card {
   display: flex;
   align-items: center;
   gap: 16px;
-  background: linear-gradient(135deg, rgba(212,175,55,0.1) 0%, rgba(212,175,55,0.05) 100%);
+  background: linear-gradient(135deg, rgba(212,175,55,0.12) 0%, rgba(212,175,55,0.05) 100%);
   border: var(--border-gold);
   border-radius: var(--radius-card);
-  padding: 20px;
+  padding: 18px 20px;
   box-shadow: var(--shadow-soft);
+  text-decoration: none;
+  transition: var(--transition);
 }
 
-.venue-icon { font-size: 40px; flex-shrink: 0; }
+.venue-card:hover {
+  border-color: var(--gold);
+  box-shadow: var(--shadow-gold);
+  transform: translateY(-1px);
+}
+
+.venue-icon { font-size: 36px; flex-shrink: 0; }
+
+.venue-details { flex: 1; min-width: 0; }
 
 .venue-name {
   font-family: var(--font-display);
-  font-size: 16px;
+  font-size: 15.5px;
   font-weight: 600;
   color: var(--charcoal);
-  letter-spacing: 1px;
+  letter-spacing: 0.8px;
   margin-bottom: 4px;
 }
 
 .venue-address {
   font-family: var(--font-body);
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 500;
   color: var(--text-gold);
-  margin-bottom: 4px;
+  margin-bottom: 6px;
 }
 
-.venue-note {
-  font-family: var(--font-serif);
-  font-size: 12px;
-  font-style: italic;
-  color: var(--text-muted);
+.venue-map-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-body);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--burgundy);
 }
 
 /* ── 12. FROM OUR HEARTS (FALLING PETALS REVEAL) ─────────── */
@@ -2217,14 +2360,21 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 @media (min-width: 440px) {
   .schedule-actions {
     flex-direction: row;
+    flex-wrap: wrap;
     align-items: stretch;
   }
   .action-btn {
     flex: 1 1 0;
     min-width: 0;
-    padding: 14px 16px;
-    font-size: clamp(12.5px, 3.2vw, 14px);
+    padding: 14px 12px;
+    font-size: clamp(12px, 3vw, 13.5px);
     white-space: nowrap;
+  }
+  .schedule-actions .btn-calendar {
+    flex: 1 1 100%;
+  }
+  .schedule-actions .btn-directions {
+    flex: 1 1 calc(50% - 6px);
   }
 }
 

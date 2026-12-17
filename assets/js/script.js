@@ -172,8 +172,8 @@ const AudioModule = (() => {
    3. COUNTDOWN TIMER
    ═══════════════════════════════════════════════════════════ */
 const Countdown = (() => {
-  // Wedding: February 10, 2027 at 09:00 AM IST (UTC+5:30)
-  const TARGET = new Date('2027-02-10T09:00:00+05:30').getTime();
+  // Muhurtham: February 10, 2027 at 04:30 AM IST (UTC+5:30)
+  const TARGET = new Date('2027-02-10T04:30:00+05:30').getTime();
 
   const els = {
     days:  $('#cntDays'),

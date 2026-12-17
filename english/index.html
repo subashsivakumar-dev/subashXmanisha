@@ -245,11 +245,11 @@
     <section class="schedule-section">
       <div class="section-header">
         <h2 class="section-title">Wedding Schedule</h2>
-        <p class="section-subtitle">February 10, 2027</p>
+        <p class="section-subtitle">February 9 – 10, 2027</p>
       </div>
 
       <!-- Mini Calendar -->
-      <div class="mini-calendar" role="img" aria-label="Wedding date calendar: February 10, 2027">
+      <div class="mini-calendar" role="img" aria-label="Wedding dates calendar: February 9 and 10, 2027">
         <div class="cal-header">
           <span class="cal-month">February</span>
           <span class="cal-year">2027</span>
@@ -272,8 +272,8 @@
           <span class="cal-day">6</span>
           <span class="cal-day">7</span>
           <span class="cal-day">8</span>
-          <span class="cal-day">9</span>
-          <span class="cal-day highlight" aria-current="date">10</span>
+          <span class="cal-day highlight-reception" title="Reception — Feb 9">9</span>
+          <span class="cal-day highlight" aria-current="date" title="Muhurtham — Feb 10">10</span>
           <span class="cal-day">11</span>
           <span class="cal-day">12</span>
           <span class="cal-day">13</span>
@@ -293,6 +293,10 @@
           <span class="cal-day">27</span>
           <span class="cal-day">28</span>
         </div>
+        <div class="cal-legend">
+          <span class="cal-legend-item"><span class="cal-legend-dot reception"></span>Feb 9: Reception</span>
+          <span class="cal-legend-item"><span class="cal-legend-dot muhurtham"></span>Feb 10: Muhurtham</span>
+        </div>
       </div>
 
       <!-- Schedule Events -->
@@ -300,14 +304,21 @@
 
         <div class="timeline-item">
           <div class="timeline-dot">
-            <span class="timeline-dot-icon">🪔</span>
+            <span class="timeline-dot-icon">🎊</span>
           </div>
           <div class="timeline-content">
             <div class="timeline-card">
-              <div class="timeline-badge">Muhurtham</div>
-              <h3 class="timeline-event">Sacred Muhurtham</h3>
-              <p class="timeline-time">⏰ 9:00 AM – 12:00 PM</p>
-              <p class="timeline-desc">The auspicious wedding ceremony with Vedic rituals, exchange of garlands &amp; sacred vows.</p>
+              <div class="timeline-badge">Feb 9 · Reception</div>
+              <h3 class="timeline-event">Grand Reception</h3>
+              <p class="timeline-time">⏰ Feb 9, 2027 • 7:00 PM onwards</p>
+              <p class="timeline-desc">An evening celebration with dinner, music &amp; memories. All friends &amp; family warmly welcomed.</p>
+              <a href="https://maps.app.goo.gl/31Eimq4xvQ6zTLiJ6"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 class="timeline-venue-link"
+                 aria-label="Open Reception Venue in Google Maps">
+                <span>📍 Reception Venue Map ↗</span>
+              </a>
             </div>
           </div>
         </div>
@@ -316,14 +327,21 @@
 
         <div class="timeline-item">
           <div class="timeline-dot">
-            <span class="timeline-dot-icon">🎊</span>
+            <span class="timeline-dot-icon">🪔</span>
           </div>
           <div class="timeline-content">
             <div class="timeline-card">
-              <div class="timeline-badge">Reception</div>
-              <h3 class="timeline-event">Grand Reception</h3>
-              <p class="timeline-time">⏰ 6:00 PM – 10:00 PM</p>
-              <p class="timeline-desc">An evening celebration with dinner, music &amp; memories. All friends &amp; family warmly welcomed.</p>
+              <div class="timeline-badge">Feb 10 · Muhurtham</div>
+              <h3 class="timeline-event">Sacred Muhurtham</h3>
+              <p class="timeline-time">⏰ Feb 10, 2027 • 4:30 AM – 6:00 AM</p>
+              <p class="timeline-desc">The auspicious wedding ceremony with Vedic rituals, exchange of garlands &amp; sacred vows.</p>
+              <a href="https://maps.app.goo.gl/ZZyrjQHhV51wQYVn7"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 class="timeline-venue-link"
+                 aria-label="Open Muhurtham Venue in Google Maps">
+                <span>📍 Muhurtham Venue Map ↗</span>
+              </a>
             </div>
           </div>
         </div>
@@ -332,7 +350,7 @@
 
       <!-- Action Buttons -->
       <div class="schedule-actions">
-        <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Subash+%26+Manisha+Wedding&dates=20270210T090000/20270210T220000&location=Salem%2C+Tamil+Nadu&details=You+are+cordially+invited+to+the+wedding+of+Subash+%26+Manisha.+Muhurtham%3A+9AM-12PM%2C+Reception%3A+6PM-10PM"
+        <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Subash+%26+Manisha+Wedding&dates=20270209T190000/20270210T060000&location=Salem%2C+Tamil+Nadu&details=You+are+cordially+invited+to+the+wedding+of+Subash+%26+Manisha.+Reception%3A+Feb+9+after+7%3A00+PM+(https%3A%2F%2Fmaps.app.goo.gl%2F31Eimq4xvQ6zTLiJ6)+%7C+Muhurtham%3A+Feb+10%2C+4%3A30+AM+-+6%3A00+AM+(https%3A%2F%2Fmaps.app.goo.gl%2FZZyrjQHhV51wQYVn7)"
            target="_blank"
            rel="noopener noreferrer"
            class="action-btn btn-calendar"
@@ -340,24 +358,51 @@
           <span class="btn-icon">📅</span>
           <span>Add to Calendar</span>
         </a>
-        <a href="https://www.google.com/maps/search/Salem+Tamil+Nadu"
+        <a href="https://maps.app.goo.gl/31Eimq4xvQ6zTLiJ6"
            target="_blank"
            rel="noopener noreferrer"
            class="action-btn btn-directions"
-           aria-label="Get directions to Salem, Tamil Nadu">
+           aria-label="Get directions to Reception venue">
           <span class="btn-icon">🗺️</span>
-          <span>Get Directions</span>
+          <span>Reception Map</span>
+        </a>
+        <a href="https://maps.app.goo.gl/ZZyrjQHhV51wQYVn7"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="action-btn btn-directions"
+           aria-label="Get directions to Muhurtham venue">
+          <span class="btn-icon">🗺️</span>
+          <span>Muhurtham Map</span>
         </a>
       </div>
 
-      <!-- Venue Card -->
-      <div class="venue-card">
-        <div class="venue-icon" aria-hidden="true">🏛️</div>
-        <div class="venue-details">
-          <h3 class="venue-name">Wedding Venue</h3>
-          <p class="venue-address">Salem, Tamil Nadu, India</p>
-          <p class="venue-note">Detailed venue address will be shared shortly</p>
-        </div>
+      <!-- Venue Cards -->
+      <div class="venue-list">
+        <a href="https://maps.app.goo.gl/31Eimq4xvQ6zTLiJ6"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="venue-card"
+           aria-label="Open Reception Venue in Google Maps">
+          <div class="venue-icon" aria-hidden="true">🎊</div>
+          <div class="venue-details">
+            <h3 class="venue-name">Reception Venue</h3>
+            <p class="venue-address">Feb 9, 2027 • After 7:00 PM</p>
+            <span class="venue-map-cta">📍 Open Google Maps Directions ↗</span>
+          </div>
+        </a>
+
+        <a href="https://maps.app.goo.gl/ZZyrjQHhV51wQYVn7"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="venue-card"
+           aria-label="Open Muhurtham Venue in Google Maps">
+          <div class="venue-icon" aria-hidden="true">🪔</div>
+          <div class="venue-details">
+            <h3 class="venue-name">Muhurtham Venue</h3>
+            <p class="venue-address">Feb 10, 2027 • 4:30 AM – 6:00 AM</p>
+            <span class="venue-map-cta">📍 Open Google Maps Directions ↗</span>
+          </div>
+        </a>
       </div>
     </section>
 

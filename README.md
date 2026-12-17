@@ -88,7 +88,6 @@ Each language route contains:
 - **Couple**: Subash & Manisha
 - **Groom's Parents**: Sivakumar & Sumathi
 - **Bride's Parents**: Kamlesh Jha & Poonam Jha
-- **Date**: February 10, 2027
-- **Muhurtham**: 09:00 AM – 12:00 PM IST
-- **Reception**: 06:00 PM – 10:00 PM IST
-- **Venue**: Salem, Tamil Nadu
+- **Dates**: February 9 – 10, 2027
+- **Reception**: February 9, 2027 — After 7:00 PM IST ([Google Maps](https://maps.app.goo.gl/31Eimq4xvQ6zTLiJ6))
+- **Muhurtham**: February 10, 2027 — 4:30 AM – 6:00 AM IST ([Google Maps](https://maps.app.goo.gl/ZZyrjQHhV51wQYVn7))
