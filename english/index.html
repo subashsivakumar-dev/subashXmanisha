@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#D4AF37" />
   <meta name="description" content="You are cordially invited to celebrate the wedding of Subash & Manisha — February 10, 2027, Salem, Tamil Nadu." />
   <meta property="og:title" content="Subash & Manisha Wedding Invitation" />
@@ -29,26 +29,25 @@
   <!-- ═══════════════════════════════════════════ -->
   <!--  ENVELOPE ENTRY OVERLAY                     -->
   <!-- ═══════════════════════════════════════════ -->
-  <div id="envelope-overlay" class="envelope-overlay" role="dialog" aria-modal="true" aria-label="Wedding Invitation Envelope — Tap to open">
+  <div id="envelope-overlay" class="envelope-overlay" role="dialog" aria-modal="true" aria-label="Wedding Invitation Envelope — Tap the seal to open">
     <div class="envelope-scene">
+      <div class="envelope-stage">
+        <img src="../assets/images/Envelope.png" alt="Madhubani Wedding Invitation Envelope" class="envelope-bg-img" decoding="async" />
 
-      <!-- Wax Seal centered on the real envelope image -->
-      <div class="wax-seal" id="waxSeal" role="button" tabindex="0" aria-label="Tap to open the invitation">
-        <div class="seal-inner">
-          <span class="seal-names">Subash &amp; Manisha</span>
-          <span class="seal-text">TAP TO<br/>OPEN</span>
+        <!-- Golden Wax Seal layered at the exact flap junction -->
+        <div class="wax-seal" id="waxSeal" role="button" tabindex="0" aria-label="Tap the golden wax seal to open the invitation">
+          <span class="seal-glow" aria-hidden="true"></span>
+          <img src="../assets/images/seal.png" alt="Subash & Manisha — Open Invitation" class="seal-img" decoding="async" />
+          <span class="seal-shine" aria-hidden="true"></span>
         </div>
-        <div class="seal-ring"></div>
       </div>
-
-      <p class="envelope-hint">✦ Touch the seal to open ✦</p>
     </div>
   </div><!-- /envelope-overlay -->
 
   <!-- ═══════════════════════════════════════════ -->
   <!--  AUDIO                                      -->
   <!-- ═══════════════════════════════════════════ -->
-  <audio id="wedding-music" loop preload="auto">
+  <audio id="wedding-music" loop preload="none">
     <source src="../assets/audio/music.mp3" type="audio/mpeg" />
     <source src="../assets/audio/wedding-music.mp3" type="audio/mpeg" />
   </audio>
@@ -79,7 +78,7 @@
     <section class="hero-section">
       <!-- Background Video -->
       <div class="hero-video-container" aria-hidden="true">
-        <video class="hero-video" id="heroVideo" autoplay muted loop playsinline poster="../assets/images/Royal Purple Indian Wedding Arch.png">
+        <video class="hero-video" id="heroVideo" autoplay muted loop playsinline poster="../assets/images/Royal Purple Indian Wedding Arch.jpg">
           <source src="../assets/videos/hero-vid.mp4" type="video/mp4" />
         </video>
         <div class="hero-video-overlay"></div>
@@ -100,7 +99,7 @@
       <!-- Subash & Manisha Golden Wedding Logo -->
       <div class="hero-logo-wrapper" aria-label="Subash & Manisha">
         <h1 class="sr-only">Subash &amp; Manisha Wedding</h1>
-        <img src="../assets/images/Subash & Manisha Golden Wedding Logo.png" alt="Subash & Manisha" class="hero-wedding-logo" />
+        <img src="../assets/images/Subash & Manisha Golden Wedding Logo.png" alt="Subash & Manisha" class="hero-wedding-logo" decoding="async" />
       </div>
 
       <!-- Date & Location pill -->
@@ -382,11 +381,12 @@
            target="_blank"
            rel="noopener noreferrer"
            class="venue-card"
-           aria-label="Open Reception Venue in Google Maps">
+           aria-label="Open Rohini Mahal Reception Venue in Google Maps">
           <div class="venue-icon" aria-hidden="true">🎊</div>
           <div class="venue-details">
-            <h3 class="venue-name">Reception Venue</h3>
+            <h3 class="venue-name">Reception: Rohini Mahal</h3>
             <p class="venue-address">Feb 9, 2027 • After 7:00 PM</p>
+            <p class="venue-subaddress">3/265, Karthick Nagar, Ariyanur, Tamil Nadu 636308</p>
             <span class="venue-map-cta">📍 Open Google Maps Directions ↗</span>
           </div>
         </a>
@@ -395,14 +395,110 @@
            target="_blank"
            rel="noopener noreferrer"
            class="venue-card"
-           aria-label="Open Muhurtham Venue in Google Maps">
+           aria-label="Open Sendraya Perumal Temple Muhurtham Venue in Google Maps">
           <div class="venue-icon" aria-hidden="true">🪔</div>
           <div class="venue-details">
-            <h3 class="venue-name">Muhurtham Venue</h3>
+            <h3 class="venue-name">Muhurtham: Sendraya Perumal Temple</h3>
             <p class="venue-address">Feb 10, 2027 • 4:30 AM – 6:00 AM</p>
+            <p class="venue-subaddress">H26M+HH2, Rakkipatti, Tamil Nadu 637504</p>
             <span class="venue-map-cta">📍 Open Google Maps Directions ↗</span>
           </div>
         </a>
+      </div>
+
+      <!-- Expandable Travel Guide (From Bengaluru) -->
+      <div class="travel-card" id="travelCard">
+        <button type="button" class="travel-toggle" id="travelToggle" aria-expanded="false" aria-controls="travelPanel">
+          <span class="travel-toggle-icon" aria-hidden="true">🧭</span>
+          <span class="travel-toggle-text">
+            <span class="travel-toggle-title" style="display:block;">How to Reach (From Bengaluru)</span>
+            <span class="travel-toggle-sub" style="display:block;">Car (~4.5 hrs) • Trains (SBC/BNC/YPR → SA) • Bus</span>
+          </span>
+          <span class="travel-toggle-chevron">Guide<span class="travel-chevron-arrow" aria-hidden="true">▾</span></span>
+        </button>
+
+        <div class="travel-panel" id="travelPanel" hidden>
+          <div class="travel-tabs" role="tablist" aria-label="Travel options from Bengaluru">
+            <button type="button" class="travel-tab active" role="tab" aria-selected="true" data-travel-tab="car">🚗 Car / Taxi</button>
+            <button type="button" class="travel-tab" role="tab" aria-selected="false" data-travel-tab="train">🚂 Train</button>
+            <button type="button" class="travel-tab" role="tab" aria-selected="false" data-travel-tab="bus">🚌 Bus</button>
+          </div>
+
+          <div class="travel-pane active" role="tabpanel" data-travel-pane="car">
+            <div class="travel-info-box">
+              <span class="travel-tag-badge">1. By Car or Taxi (Easiest)</span>
+              <p><strong>Route:</strong> Take <strong>NH 844</strong> and <strong>NH 44</strong> toward Salem (via Hosur → Krishnagiri → Dharmapuri).</p>
+              <p><strong>Drive Time:</strong> ~4 hrs 35–45 mins (~196–204 km; ~₹960 in tolls).</p>
+              <p><strong>Reception:</strong> Rohini Mahal (3/265, Karthick Nagar, Ariyanur, Tamil Nadu 636308)</p>
+              <p><strong>Muhurtham:</strong> Sendraya Perumal Temple (H26M+HH2, Rakkipatti, Tamil Nadu 637504)</p>
+            </div>
+          </div>
+
+          <div class="travel-pane" role="tabpanel" data-travel-pane="train">
+            <div class="travel-info-box">
+              <span class="travel-tag-badge">2. By Train (Bengaluru → Salem Junction SA)</span>
+                <p class="travel-group-title">Day Trains</p>
+                <div class="train-list">
+                  <div class="train-item">
+                    <div class="train-name"><span class="train-no">26651</span>Ernakulam Vande Bharat</div>
+                    <div class="train-time">Departs KSR Bengaluru (SBC) 05:10 AM → Arrives Salem 08:02 AM</div>
+                    <span class="train-note">Runs daily except Wednesdays</span>
+                  </div>
+                  <div class="train-item">
+                    <div class="train-name"><span class="train-no">16377</span>Ernakulam Express</div>
+                    <div class="train-time">Departs KSR Bengaluru (SBC) 06:10 AM → Arrives Salem 10:02 AM</div>
+                  </div>
+                  <div class="train-item">
+                    <div class="train-name"><span class="train-no">20672</span>Madurai Vande Bharat</div>
+                    <div class="train-time">Departs Bengaluru Cantt. (BNC) 01:30 PM → Arrives Salem 04:32 PM</div>
+                    <span class="train-note">Runs daily except Tuesdays</span>
+                  </div>
+                  <div class="train-item">
+                    <div class="train-name"><span class="train-no">22665</span>SBC–CBE Uday Express</div>
+                    <div class="train-time">Departs KSR Bengaluru (SBC) 02:15 PM → Arrives Salem 06:02 PM</div>
+                  </div>
+                  <div class="train-item">
+                    <div class="train-name"><span class="train-no">20641</span>Coimbatore Vande Bharat</div>
+                    <div class="train-time">Departs Bengaluru Cantt. (BNC) 02:20 PM → Arrives Salem 05:52 PM</div>
+                    <span class="train-note">Runs daily except Thursdays</span>
+                  </div>
+                </div>
+
+                <p class="travel-group-title">Overnight Trains</p>
+                <div class="train-list">
+                  <div class="train-item">
+                    <div class="train-name"><span class="train-no">16527</span>Yesvantpur–Kannur Express</div>
+                    <div class="train-time">Departs Yesvantpur (YPR) 08:00 PM → Arrives Salem 12:32 AM (+1 day)</div>
+                  </div>
+                  <div class="train-item">
+                    <div class="train-name"><span class="train-no">16526</span>Kanyakumari Express</div>
+                    <div class="train-time">Departs KSR Bengaluru (SBC) 08:10 PM → Arrives Salem 12:22 AM (+1 day)</div>
+                  </div>
+                  <div class="train-item">
+                    <div class="train-name"><span class="train-no">16236</span>Tuticorin Express</div>
+                    <div class="train-time">Departs KSR Bengaluru (SBC) 09:15 PM → Arrives Salem 02:07 AM (+1 day)</div>
+                  </div>
+                  <div class="train-item">
+                    <div class="train-name"><span class="train-no">11013</span>LTT–Coimbatore Express</div>
+                    <div class="train-time">Departs KSR Bengaluru (SBC) 09:50 PM → Arrives Salem 03:25 AM (+1 day)</div>
+                  </div>
+                </div>              <div class="travel-lastmile">
+                <strong>From Salem Junction (SA):</strong> Take a cab or auto-rickshaw directly to <strong>Rohini Mahal (Ariyanur)</strong> or <strong>Sendraya Perumal Temple (Rakkipatti)</strong>.
+              </div>
+            </div>
+          </div>
+
+          <div class="travel-pane" role="tabpanel" data-travel-pane="bus">
+            <div class="travel-info-box">
+              <span class="travel-tag-badge">3. By Bus (Bengaluru → Salem)</span>
+              <p>Take a <strong>KSRTC, TNSTC, or private bus</strong> from Bengaluru to Salem (~4 to 5.5 hrs).</p>
+              <p><strong>For Reception (Rohini Mahal):</strong> Check if your bus drops at <strong>Ariyanur</strong>. Otherwise, get off at <strong>Salem New Bus Stand</strong> and take an auto, cab, or local bus toward Ariyanur.</p>
+              <p><strong>For Muhurtham (Sendraya Perumal Temple):</strong> Get off at <strong>Salem New Bus Stand</strong> and take an auto or cab to <strong>Rakkipatti</strong>.</p>
+            </div>
+          </div>
+
+          <p class="travel-disclaimer">Please verify live train and bus timings on IRCTC / booking apps before February 10, 2027.</p>
+        </div>
       </div>
     </section>
 
@@ -557,7 +653,7 @@
       <div class="footer-ornament" aria-hidden="true">❧</div>
 
       <div class="footer-logo-wrapper" aria-label="Subash & Manisha">
-        <img src="../assets/images/Subash & Manisha Golden Wedding Logo.png" alt="Subash & Manisha" class="footer-wedding-logo" />
+        <img src="../assets/images/Subash & Manisha Golden Wedding Logo.png" alt="Subash & Manisha" class="footer-wedding-logo" loading="lazy" decoding="async" />
       </div>
 
       <h2 class="footer-title">Join Our Celebration</h2>

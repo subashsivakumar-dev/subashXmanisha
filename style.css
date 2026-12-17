@@ -84,12 +84,10 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 .ambient-pattern {
   width: 100%;
   height: 100%;
-  background-image:
-    url('assets/images/Ornate Tamil-Mithila Wedding Arch.png');
-  background-size: cover;
-  background-position: center;
-  filter: blur(6px) brightness(0.45);
-  transform: scale(1.05);
+  background:
+    radial-gradient(ellipse at 50% 25%, rgba(125, 38, 55, 0.35) 0%, transparent 70%),
+    radial-gradient(circle at 50% 85%, rgba(212, 175, 55, 0.14) 0%, transparent 60%),
+    #0C0508;
 }
 
 /* ── 4. MAIN INVITATION CARD CONTAINER ───────────────────── */
@@ -97,7 +95,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   position: relative;
   z-index: 1;
   background-color: var(--ivory);
-  background-image: url('assets/images/Ivory Kolam Madhubani Wedding Texture.png');
+  background-image: url('assets/images/Ivory Kolam Madhubani Wedding Texture.jpg');
   background-repeat: repeat;
   background-size: 380px 380px;
   min-height: 100vh;
@@ -130,28 +128,28 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   display: flex;
   align-items: center;
   justify-content: center;
-  flex-direction: column;
-  transition: opacity 0.7s ease, visibility 0.7s ease;
+  transition: opacity 0.75s ease, visibility 0.75s ease;
   overflow: hidden;
 }
 
+/* Soft ambient continuation of Envelope.png on tall/wide screens */
 .envelope-overlay::before {
   content: '';
   position: absolute;
   inset: 0;
-  background-image: url('assets/images/Elegant Madhubani Peacock Invitation Envelope.png');
+  background-image: url('assets/images/Envelope.png');
   background-size: cover;
-  background-position: center top;
-  opacity: 1;
+  background-position: center;
+  filter: blur(24px) brightness(0.35) saturate(1.1);
+  transform: scale(1.12);
   pointer-events: none;
 }
 
-/* Dark vignette over the envelope image */
 .envelope-overlay::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse at center, transparent 30%, rgba(15,8,4,0.55) 100%);
+  background: radial-gradient(ellipse at center, transparent 35%, rgba(12, 6, 3, 0.58) 100%);
   pointer-events: none;
 }
 
@@ -166,237 +164,212 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 }
 
 .envelope-scene {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 0;
   position: relative;
   z-index: 10;
   width: 100%;
   height: 100%;
-  padding-bottom: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-/* Hide the old CSS envelope — we use the real image now */
-.envelope-wrapper {
-  display: none;
-}
-
-/* Envelope back */
-.envelope-back {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(160deg, #F5E7B2 0%, #E8D4A0 40%, #D4BB7A 100%);
-  border-radius: 6px 6px 16px 16px;
+/* Aspect-locked stage (1530x2720 / 9:16) so the seal stays glued to the center fold junction on all screens */
+.envelope-stage {
+  position: relative;
+  width: min(100vw, calc(100vh * 1530 / 2720));
+  height: min(100vh, calc(100vw * 2720 / 1530));
+  width: min(100vw, calc(100dvh * 1530 / 2720));
+  height: min(100dvh, calc(100vw * 2720 / 1530));
+  max-width: 100%;
+  max-height: 100%;
   box-shadow:
-    0 20px 60px rgba(0,0,0,0.5),
-    inset 0 1px 0 rgba(255,255,255,0.3);
-  border: 1px solid rgba(212,175,55,0.6);
+    0 24px 72px rgba(0, 0, 0, 0.72),
+    0 0 0 1px rgba(212, 175, 55, 0.25);
+  transform-origin: center center;
 }
 
-/* Envelope fold lines */
-.envelope-fold {
-  position: absolute;
+.envelope-bg-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  user-select: none;
+  -webkit-user-drag: none;
   pointer-events: none;
 }
 
-.envelope-fold--left {
-  left: 0;
-  top: 30%;
-  bottom: 0;
-  width: 50%;
-  background: linear-gradient(135deg, #D4BB7A 0%, #C8A85A 100%);
-  clip-path: polygon(0 0, 0 100%, 100% 100%);
-  border-radius: 0 0 0 16px;
-}
-
-.envelope-fold--right {
-  right: 0;
-  top: 30%;
-  bottom: 0;
-  width: 50%;
-  background: linear-gradient(225deg, #D4BB7A 0%, #C8A85A 100%);
-  clip-path: polygon(100% 0, 0 100%, 100% 100%);
-  border-radius: 0 0 16px 0;
-}
-
-.envelope-fold--bottom {
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 30%;
-  background: linear-gradient(180deg, #D4BB7A 0%, #C8A85A 100%);
-  border-radius: 0 0 16px 16px;
-}
-
-/* Envelope flap */
-.envelope-flap {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 52%;
-  transform-origin: top center;
-  transform: rotateX(0deg);
-  transform-style: preserve-3d;
-  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-  z-index: 10;
-  cursor: pointer;
-}
-
-.envelope-flap.open {
-  transform: rotateX(180deg);
-}
-
-.flap-inner {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, #F0DFA0 0%, #D4BB7A 60%, #C8A85A 100%);
-  clip-path: polygon(0 0, 100% 0, 50% 100%);
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
-  padding-top: 16px;
-  border-top-left-radius: 6px;
-  border-top-right-radius: 6px;
-}
-
-.flap-monogram {
-  font-family: var(--font-display);
-  font-size: 18px;
-  font-weight: 700;
-  color: var(--gold-dark);
-  opacity: 0.6;
-  letter-spacing: 3px;
-  margin-top: 8px;
-}
-
-/* Wax seal */
+/* Transparent Golden Wax Seal centered right over the exact 4-fold junction (50%, 50%) */
 .wax-seal {
-  position: relative;
-  width: 120px;
-  height: 120px;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 28%;
+  aspect-ratio: 1 / 1;
+  transform: translate(-50%, -50%);
   z-index: 20;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: transform 0.2s ease;
+  user-select: none;
   -webkit-tap-highlight-color: transparent;
-  margin-bottom: 16px;
+  filter:
+    drop-shadow(0 2px 3px rgba(62, 34, 8, 0.45))
+    drop-shadow(0 8px 18px rgba(46, 24, 6, 0.36));
+  animation: sealBreathe 2.8s ease-in-out infinite;
+  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.28s ease;
+}
+
+@media (hover: hover) {
+  .wax-seal:hover {
+    animation: none;
+    transform: translate(-50%, -50%) scale(1.08);
+    filter:
+      drop-shadow(0 4px 6px rgba(62, 34, 8, 0.4))
+      drop-shadow(0 14px 28px rgba(212, 175, 55, 0.5));
+  }
 }
 
 .wax-seal:active {
-  transform: scale(0.95);
+  animation: none;
+  transform: translate(-50%, -50%) scale(0.93) translateY(2px);
+  filter:
+    drop-shadow(0 1px 2px rgba(46, 24, 6, 0.55))
+    drop-shadow(0 3px 8px rgba(46, 24, 6, 0.4));
 }
 
-.seal-inner {
-  width: 108px;
-  height: 108px;
+.seal-glow {
+  position: absolute;
+  inset: -14%;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, #9E3348 0%, #7D2637 50%, #5A1B28 100%);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  box-shadow:
-    0 4px 30px rgba(125,38,55,0.8),
-    0 2px 8px rgba(0,0,0,0.6),
-    inset 0 1px 0 rgba(255,255,255,0.15);
+  background: radial-gradient(circle, rgba(245, 224, 140, 0.52) 0%, rgba(212, 175, 55, 0.18) 52%, transparent 72%);
+  z-index: 0;
+  pointer-events: none;
+  animation: sealGlowPulse 2.8s ease-in-out infinite;
+}
+
+.seal-img {
   position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.seal-shine {
+  position: absolute;
+  inset: 0;
   z-index: 2;
+  pointer-events: none;
+  -webkit-mask-image: url('assets/images/seal.png');
+  mask-image: url('assets/images/seal.png');
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  overflow: hidden;
 }
 
-.seal-ring {
+.seal-shine::after {
+  content: '';
   position: absolute;
-  width: 120px;
-  height: 120px;
-  border-radius: 50%;
-  border: 2px solid rgba(212,175,55,0.6);
-  animation: sealPulse 2s ease-in-out infinite;
+  top: -20%;
+  left: -130%;
+  width: 75%;
+  height: 140%;
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(255, 246, 200, 0.18) 38%,
+    rgba(255, 255, 255, 0.58) 50%,
+    rgba(255, 246, 200, 0.18) 62%,
+    transparent 100%
+  );
+  transform: skewX(-20deg);
+  animation: sealShineSweep 4.2s ease-in-out infinite;
 }
 
-@keyframes sealPulse {
-  0%, 100% { transform: scale(1); opacity: 0.8; }
-  50% { transform: scale(1.1); opacity: 0.3; }
+@keyframes sealBreathe {
+  0%, 100% {
+    transform: translate(-50%, -50%) scale(1);
+    filter:
+      drop-shadow(0 2px 3px rgba(62, 34, 8, 0.45))
+      drop-shadow(0 8px 16px rgba(46, 24, 6, 0.35));
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.045);
+    filter:
+      drop-shadow(0 3px 5px rgba(62, 34, 8, 0.4))
+      drop-shadow(0 12px 24px rgba(184, 138, 20, 0.42));
+  }
 }
 
-.seal-names,
-.seal-monogram {
-  font-family: var(--font-display);
-  font-size: 10px;
-  font-weight: 700;
-  color: var(--gold-light);
-  letter-spacing: 1px;
-  line-height: 1.25;
-  text-align: center;
-  padding: 0 4px;
-  text-shadow: 0 1px 4px rgba(0,0,0,0.6);
+@keyframes sealGlowPulse {
+  0%, 100% { transform: scale(0.95); opacity: 0.45; }
+  50% { transform: scale(1.12); opacity: 0.9; }
 }
 
-.seal-text {
-  font-family: var(--font-body);
-  font-size: 8px;
-  font-weight: 600;
-  color: rgba(232, 200, 74, 0.9);
-  letter-spacing: 1.5px;
-  text-align: center;
-  line-height: 1.4;
-  text-transform: uppercase;
-  margin-top: 4px;
+@keyframes sealShineSweep {
+  0%, 55% { left: -130%; }
+  100% { left: 165%; }
 }
 
-/* Envelope card peek */
-.envelope-card-peek {
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 85%;
-  text-align: center;
-  padding: 12px 16px 20px;
-  background: linear-gradient(180deg, rgba(253,251,247,0.0) 0%, rgba(253,251,247,0.95) 100%);
-  border-radius: 0 0 12px 12px;
+/* Opening transition: seal lifts/breaks away, then envelope gracefully opens out */
+.envelope-overlay.opening .wax-seal {
+  animation: sealLiftBreak 0.62s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-.envelope-couple {
-  font-family: var(--font-display);
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--charcoal);
-  letter-spacing: 2px;
+.envelope-overlay.opening .seal-glow {
+  animation: none;
+  opacity: 1;
+  transform: scale(1.3);
+  transition: opacity 0.4s ease, transform 0.4s ease;
 }
 
-.envelope-date {
-  font-family: var(--font-serif);
-  font-size: 13px;
-  color: var(--text-muted);
-  margin-top: 4px;
-  font-style: italic;
+@keyframes sealLiftBreak {
+  0% {
+    transform: translate(-50%, -50%) scale(0.95);
+    opacity: 1;
+  }
+  30% {
+    transform: translate(-50%, -56%) scale(1.12) rotate(-4deg);
+    filter:
+      drop-shadow(0 6px 14px rgba(212, 175, 55, 0.65))
+      drop-shadow(0 18px 34px rgba(0, 0, 0, 0.45));
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -86%) scale(1.26) rotate(-10deg);
+    filter: drop-shadow(0 14px 28px rgba(212, 175, 55, 0.35));
+    opacity: 0;
+  }
 }
 
-.envelope-hint {
-  font-family: var(--font-display);
-  font-size: 13px;
-  color: rgba(212, 175, 55, 0.92);
-  letter-spacing: 3px;
-  text-transform: uppercase;
-  animation: hintPulse 2.5s ease-in-out infinite;
-  text-shadow: 0 2px 12px rgba(0,0,0,0.8);
-  text-align: center;
+.envelope-overlay.opening .envelope-stage {
+  animation: envelopeRevealOut 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.28s forwards;
 }
 
-@keyframes hintPulse {
-  0%, 100% { opacity: 0.5; }
-  50% { opacity: 1; }
+@keyframes envelopeRevealOut {
+  0% {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.06) translateY(-18px);
+    opacity: 0;
+  }
 }
-
 /* ── 6. FLOATING AUDIO TOGGLE ────────────────────────────── */
 .audio-toggle {
   position: fixed;
-  top: 16px;
-  right: 16px;
+  top: max(14px, env(safe-area-inset-top));
+  right: 14px;
   z-index: 8888;
   width: 52px;
   height: 52px;
@@ -492,17 +465,15 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 .hero-section {
   position: relative;
   width: 100%;
-  aspect-ratio: 9 / 16;
-  min-height: min(800px, calc(100vh - 56px));
-  min-height: min(800px, calc(100svh - 56px));
-  max-height: calc(100vh - 48px);
-  max-height: calc(100svh - 48px);
+  min-height: min(760px, calc(100vh - 52px));
+  min-height: min(760px, calc(100svh - 52px));
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  gap: 4px;
   text-align: center;
   overflow: hidden;
-  padding: 14px 0 10px;
+  padding: max(56px, calc(env(safe-area-inset-top, 0px) + 46px)) 0 14px;
   box-sizing: border-box;
 }
 
@@ -552,7 +523,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   content: '';
   position: absolute;
   inset: 0;
-  background-image: url('assets/images/Royal Purple Indian Wedding Arch.png');
+  background-image: url('assets/images/Royal Purple Indian Wedding Arch.jpg');
   background-size: cover;
   background-position: center top;
   opacity: 0.92;
@@ -770,8 +741,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 /* Subash & Manisha Hero Logo with Animation */
 .hero-logo-wrapper {
   position: relative;
-  width: 92%;
-  max-width: 420px;
+  width: min(88%, 380px);
   margin: 4px auto 8px;
   display: flex;
   align-items: center;
@@ -862,9 +832,10 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   background: rgba(212,175,55,0.18);
   border: var(--border-gold);
   border-radius: var(--radius-pill);
-  padding: 6px 14px;
+  padding: 5px 12px;
   font-family: var(--font-body);
-  font-size: 11.5px;
+  font-size: clamp(10.5px, 2.9vw, 11.5px);
+  max-width: 100%;
   font-weight: 500;
   color: var(--gold-light);
   letter-spacing: 0.5px;
@@ -1025,7 +996,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   content: '';
   position: absolute;
   inset: 0;
-  background-image: url('assets/images/Golden Mandap by the Misty Lake.png');
+  background-image: url('assets/images/Golden Mandap by the Misty Lake.jpg');
   background-size: cover;
   background-position: center;
   opacity: 0.07;
@@ -1117,9 +1088,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: rgba(253, 251, 247, 0.84);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
+  background: rgba(253, 251, 247, 0.88);
   border: var(--border-gold);
   border-radius: var(--radius-pill);
   padding: 5px 14px;
@@ -1178,9 +1147,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   justify-content: center;
   gap: 12px;
   padding: 16px;
-  background: rgba(253, 251, 247, 0.80);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
+  background: rgba(253, 251, 247, 0.86);
   border-radius: 12px;
   border: var(--border-gold);
   box-shadow: 0 2px 12px rgba(44, 44, 44, 0.06);
@@ -1282,7 +1249,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   content: '';
   position: absolute;
   inset: 0;
-  background-image: url('assets/images/Golden Mandap by the Misty Lake.png');
+  background-image: url('assets/images/Golden Mandap by the Misty Lake.jpg');
   background-size: cover;
   background-position: center top;
   opacity: 0.06;
@@ -1479,7 +1446,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 
 .timeline-event {
   font-family: var(--font-display);
-  font-size: 18px;
+  font-size: clamp(16px, 4.4vw, 18px);
   font-weight: 600;
   color: var(--charcoal);
   letter-spacing: 1px;
@@ -1635,6 +1602,283 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   color: var(--burgundy);
 }
 
+
+.venue-subaddress {
+  font-family: var(--font-body);
+  font-size: 11.5px;
+  color: var(--charcoal-light);
+  line-height: 1.45;
+  margin-bottom: 6px;
+}
+
+/* ── TRAVEL GUIDE ACCORDION & TABS ───────────────────────── */
+.travel-card {
+  margin-top: 16px;
+  background: var(--ivory-dark);
+  border: 1px solid rgba(212, 175, 55, 0.52);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.travel-card.open {
+  border-color: var(--gold);
+  box-shadow: var(--shadow-card);
+}
+
+.travel-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 18px;
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.12) 0%, rgba(125, 38, 55, 0.05) 100%);
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.25s ease;
+}
+
+.travel-toggle:hover {
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.18) 0%, rgba(125, 38, 55, 0.08) 100%);
+}
+
+.travel-toggle-icon {
+  font-size: 28px;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.travel-toggle-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.travel-toggle-title {
+  font-family: var(--font-display);
+  font-size: clamp(14px, 3.8vw, 15.5px);
+  font-weight: 700;
+  color: var(--charcoal);
+  line-height: 1.3;
+  margin-bottom: 3px;
+}
+
+.travel-toggle-sub {
+  font-family: var(--font-body);
+  font-size: 11.5px;
+  color: var(--text-gold);
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.travel-toggle-chevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 11px;
+  border-radius: var(--radius-pill);
+  background: rgba(125, 38, 55, 0.1);
+  border: 1px solid rgba(125, 38, 55, 0.25);
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--burgundy);
+  flex-shrink: 0;
+  transition: transform 0.3s ease, background 0.25s ease;
+}
+
+.travel-card.open .travel-toggle-chevron {
+  background: var(--burgundy);
+  color: var(--gold-light);
+}
+
+.travel-chevron-arrow {
+  display: inline-block;
+  margin-left: 4px;
+  transition: transform 0.3s ease;
+}
+
+.travel-card.open .travel-chevron-arrow {
+  transform: rotate(180deg);
+}
+
+.travel-panel {
+  display: none;
+  padding: 14px 16px 18px;
+  border-top: 1px solid rgba(212, 175, 55, 0.28);
+  background: rgba(253, 251, 247, 0.72);
+}
+
+.travel-card.open .travel-panel {
+  display: block;
+}
+
+.travel-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.travel-tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 9px 6px;
+  border-radius: 10px;
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  background: rgba(253, 251, 247, 0.9);
+  font-family: var(--font-body);
+  font-size: clamp(11px, 3vw, 12px);
+  font-weight: 600;
+  color: var(--charcoal-light);
+  text-align: center;
+  line-height: 1.25;
+  cursor: pointer;
+  transition: var(--transition);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.travel-tab.active {
+  background: linear-gradient(135deg, var(--burgundy) 0%, #521723 100%);
+  border-color: var(--gold);
+  color: #FFFDF8;
+  box-shadow: 0 3px 10px rgba(125, 38, 55, 0.28);
+}
+
+.travel-pane {
+  display: none;
+}
+
+.travel-pane.active {
+  display: block;
+}
+
+.travel-info-box {
+  background: #FDFBF7;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  border-radius: 12px;
+  padding: 13px 14px;
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--charcoal);
+}
+
+.travel-info-box p + p {
+  margin-top: 8px;
+}
+
+.travel-tag-badge {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--burgundy);
+  background: rgba(212, 175, 55, 0.2);
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  border-radius: 999px;
+  padding: 3px 10px;
+  margin-bottom: 8px;
+}
+
+.travel-group-title {
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--burgundy);
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  margin: 10px 0 6px;
+}
+
+.travel-group-title:first-child {
+  margin-top: 0;
+}
+
+.train-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.train-item {
+  background: rgba(250, 246, 238, 0.85);
+  border: 1px solid rgba(212, 175, 55, 0.28);
+  border-left: 3px solid var(--gold);
+  border-radius: 8px;
+  padding: 9px 11px;
+}
+
+.train-name {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--charcoal);
+  margin-bottom: 2px;
+}
+
+.train-no {
+  display: inline-block;
+  font-family: 'JetBrains Mono', var(--font-body);
+  font-size: 11px;
+  color: var(--burgundy);
+  background: rgba(212, 175, 55, 0.18);
+  padding: 1px 6px;
+  border-radius: 4px;
+  margin-right: 4px;
+}
+
+.train-time {
+  font-size: 11.5px;
+  color: var(--charcoal-light);
+  line-height: 1.45;
+}
+
+.train-note {
+  display: inline-block;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--text-gold);
+  margin-top: 2px;
+}
+
+.travel-lastmile {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: rgba(212, 175, 55, 0.12);
+  border: 1px dashed rgba(212, 175, 55, 0.55);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--charcoal);
+}
+
+.travel-disclaimer {
+  margin-top: 12px;
+  font-size: 11px;
+  font-style: italic;
+  color: var(--text-muted);
+  text-align: center;
+  line-height: 1.45;
+}
+
+@media (max-width: 359px) {
+  .travel-toggle {
+    padding: 14px 12px;
+    gap: 10px;
+  }
+  .travel-toggle-chevron {
+    padding: 5px 8px;
+    font-size: 10px;
+  }
+  .travel-panel {
+    padding: 12px 12px 16px;
+  }
+}
 /* ── 12. FROM OUR HEARTS (FALLING PETALS REVEAL) ─────────── */
 .scratch-section { padding: 0 16px 32px; }
 
@@ -1650,10 +1894,10 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 
 .scratch-message {
   position: relative;
-  padding: 42px 26px 48px;
+  padding: 38px 22px 76px;
   text-align: center;
   background: linear-gradient(135deg, #FDFBF7 0%, #F5EFE6 50%, #FAF5ED 100%);
-  background-image: url('assets/images/Ivory Kolam Madhubani Wedding Texture.png');
+  background-image: url('assets/images/Ivory Kolam Madhubani Wedding Texture.jpg');
   background-size: 320px 320px;
   min-height: 420px;
   display: flex;
@@ -1748,7 +1992,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   inset: 0;
   background: linear-gradient(145deg, #FDFBF7 0%, #F8F1E5 40%, #F5E8D0 80%, #EFE1C5 100%);
   background-image:
-    url('assets/images/Ivory Kolam Madhubani Wedding Texture.png'),
+    url('assets/images/Ivory Kolam Madhubani Wedding Texture.jpg'),
     radial-gradient(ellipse at 50% 30%, rgba(212, 175, 55, 0.22) 0%, transparent 65%);
   background-size: 300px 300px, 100% 100%;
   border-radius: var(--radius-card);
@@ -1900,10 +2144,10 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   align-items: center;
   justify-content: center;
   gap: 8px;
-  width: auto;
-  max-width: calc(100% - 36px);
+  width: max-content;
+  max-width: calc(100% - 28px);
   min-height: 46px;
-  padding: 12px clamp(16px, 4.5vw, 26px);
+  padding: 11px clamp(14px, 4vw, 24px);
   border-radius: var(--radius-pill);
   background: linear-gradient(135deg, var(--burgundy) 0%, #521723 100%);
   border: 1px solid rgba(212, 175, 55, 0.85);
@@ -1914,12 +2158,14 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
     0 2px 6px rgba(0, 0, 0, 0.22),
     inset 0 1px 0 rgba(255, 255, 255, 0.22);
   font-family: var(--font-body);
-  font-size: clamp(11px, 3.2vw, 12.5px);
+  font-size: clamp(10.5px, 3vw, 12.5px);
   font-weight: 600;
   color: #FFFDF9;
-  letter-spacing: 1px;
+  letter-spacing: 0.8px;
   text-transform: uppercase;
-  white-space: nowrap;
+  text-align: center;
+  line-height: 1.35;
+  white-space: normal;
   cursor: pointer;
   pointer-events: auto;
   user-select: none;
@@ -2071,7 +2317,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 
 .slide-title {
   font-family: var(--font-display);
-  font-size: 22px;
+  font-size: clamp(18px, 5vw, 22px);
   font-weight: 600;
   color: var(--charcoal);
   letter-spacing: 1.5px;
@@ -2142,21 +2388,6 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   text-align: center;
   position: relative;
   overflow: hidden;
-}
-
-/* Arch image at the top of the footer */
-.invitation-footer::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-image: url('assets/images/Ornate Tamil-Mithila Wedding Arch.png');
-  background-size: cover;
-  background-position: center top;
-  opacity: 0.18;
-  pointer-events: none;
 }
 
 .invitation-footer > * {
@@ -2237,10 +2468,11 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   gap: 10px;
   background: linear-gradient(135deg, #25D366 0%, #1DA851 100%);
   color: white;
-  padding: 15px 28px;
+  padding: 14px 20px;
+  max-width: 100%;
   border-radius: 12px;
   font-family: var(--font-body);
-  font-size: 14px;
+  font-size: clamp(13px, 3.6vw, 14px);
   font-weight: 600;
   letter-spacing: 0.5px;
   box-shadow: 0 4px 20px rgba(37,211,102,0.35);
@@ -2283,7 +2515,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 /* ── 15. SCROLL TO TOP ───────────────────────────────────── */
 .scroll-top {
   position: fixed;
-  bottom: 20px;
+  bottom: max(20px, env(safe-area-inset-bottom));
   right: 16px;
   z-index: 7777;
   width: 48px;
@@ -2398,6 +2630,9 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   }
   .scroll-indicator-pill,
   .scroll-indicator-dot,
+  .wax-seal,
+  .seal-glow,
+  .seal-shine::after,
   .scroll-indicator-chevron {
     animation: none !important;
   }
@@ -2406,8 +2641,8 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 /* ── 20. BACK TO LANGUAGE SELECTION FLOATING PILL ───────── */
 .back-home-pill {
   position: fixed;
-  top: 16px;
-  left: 16px;
+  top: max(14px, env(safe-area-inset-top));
+  left: 14px;
   z-index: 8888;
   display: inline-flex;
   align-items: center;
@@ -2452,4 +2687,74 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   .back-home-pill {
     left: calc(50% - (var(--container-max) / 2) + 16px);
   }
+  .audio-toggle,
+  .scroll-top {
+    right: calc(50% - (var(--container-max) / 2) + 16px);
+  }
+}
+
+/* ── 21. SMALL MOBILE & INDIC SCRIPT REFINEMENTS ────────── */
+@media (max-width: 375px) {
+  .audio-toggle {
+    width: 44px;
+    height: 44px;
+    font-size: 19px;
+  }
+  .back-home-pill {
+    padding: 7px 12px;
+    font-size: 10.5px;
+  }
+  .section-header {
+    padding: 26px 16px 18px;
+  }
+  .family-card-inner {
+    padding: 20px 14px 24px;
+  }
+  .scratch-message {
+    padding: 32px 16px 76px;
+  }
+}
+
+@media (max-width: 359px) {
+  .parents-grid {
+    flex-direction: column;
+    gap: 6px;
+    padding: 14px 12px;
+  }
+  .parent-divider {
+    font-size: 16px;
+  }
+}
+
+.parent-name {
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+/* Preserve clean Tamil & Devanagari matra/ligature spacing */
+:lang(ta) .section-title,
+:lang(ta) .family-name,
+:lang(ta) .family-badge-label,
+:lang(ta) .parent-role,
+:lang(ta) .timeline-badge,
+:lang(ta) .timeline-event,
+:lang(ta) .scratch-msg-title,
+:lang(ta) .scratch-hint,
+:lang(ta) .slide-chapter,
+:lang(ta) .slide-title,
+:lang(ta) .footer-title,
+:lang(ta) .footer-warmly strong,
+:lang(hi) .section-title,
+:lang(hi) .family-name,
+:lang(hi) .family-badge-label,
+:lang(hi) .parent-role,
+:lang(hi) .timeline-badge,
+:lang(hi) .timeline-event,
+:lang(hi) .scratch-msg-title,
+:lang(hi) .scratch-hint,
+:lang(hi) .slide-chapter,
+:lang(hi) .slide-title,
+:lang(hi) .footer-title,
+:lang(hi) .footer-warmly strong {
+  letter-spacing: 0.3px;
 }

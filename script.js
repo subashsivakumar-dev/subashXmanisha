@@ -48,10 +48,8 @@ const EnvelopeModule = (() => {
       heroVid.play().catch(() => {});
     }
 
-    // 2. Animate overlay out — scale up slightly then fade
-    overlay.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
-    overlay.style.transform  = 'scale(1.04)';
-    overlay.style.opacity    = '0';
+    // 2. Stage 1 & 2: Animate seal lift/break, then envelope opening
+    overlay.classList.add('opening');
 
     // 3. Reveal invitation content
     setTimeout(() => {
@@ -62,25 +60,24 @@ const EnvelopeModule = (() => {
       ScrollAnimations.init();
       Countdown.init();
       ScrollDiscovery.showTrack();
-    }, 700);
+    }, 900);
 
     // 4. Remove from DOM flow
     setTimeout(() => {
       overlay.style.display = 'none';
-    }, 1500);
+    }, 1650);
   }
 
   function init() {
     if (!overlay) return;
 
-    // Tap the seal or anywhere on the overlay
-    [seal, overlay].forEach(el => {
-      el.addEventListener('click', openEnvelope, { once: true });
-      el.addEventListener('touchend', (e) => {
-        e.preventDefault();
-        openEnvelope();
-      }, { once: true, passive: false });
-    });
+    // Make the entire seal clickable / tappable
+    const tapTarget = seal || overlay;
+    tapTarget.addEventListener('click', openEnvelope, { once: true });
+    tapTarget.addEventListener('touchend', (e) => {
+      e.preventDefault();
+      openEnvelope();
+    }, { once: true, passive: false });
 
     // Keyboard accessibility
     seal && seal.addEventListener('keydown', (e) => {
@@ -182,7 +179,7 @@ const Countdown = (() => {
     secs:  $('#cntSecs'),
   };
 
-  let raf;
+  let timerId = null;
 
   function pad(n) { return String(n).padStart(2, '0'); }
 
@@ -196,6 +193,7 @@ const Countdown = (() => {
       if (els.hours) els.hours.textContent = '00';
       if (els.mins)  els.mins.textContent  = '00';
       if (els.secs)  els.secs.textContent  = '🎊';
+      if (timerId) { clearInterval(timerId); timerId = null; }
       return;
     }
 
@@ -208,12 +206,13 @@ const Countdown = (() => {
     if (els.hours) els.hours.textContent = pad(hours);
     if (els.mins)  els.mins.textContent  = pad(mins);
     if (els.secs)  els.secs.textContent  = pad(secs);
-
-    raf = requestAnimationFrame(tick);
   }
 
   function init() {
     tick();
+    if (!timerId) {
+      timerId = setInterval(tick, 1000);
+    }
   }
 
   return { init };
@@ -547,14 +546,65 @@ const ScrollDiscovery = (() => {
       });
     }
 
-    window.addEventListener('scroll', update, { passive: true });
-    window.addEventListener('resize', update, { passive: true });
+    let scrollPending = false;
+    function scheduleUpdate() {
+      if (scrollPending) return;
+      scrollPending = true;
+      requestAnimationFrame(() => {
+        scrollPending = false;
+        update();
+      });
+    }
+
+    window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('resize', scheduleUpdate, { passive: true });
     update();
   }
 
   return { init, showTrack };
 })();
 
+/* ═══════════════════════════════════════════════════════════
+   7c. TRAVEL GUIDE ACCORDION & MODE TABS
+   ═══════════════════════════════════════════════════════════ */
+const TravelGuide = (() => {
+  const card   = $('#travelCard');
+  const toggle = $('#travelToggle');
+  const panel  = $('#travelPanel');
+
+  function switchTab(targetTab) {
+    if (!card) return;
+    const tabs  = $$('.travel-tab', card);
+    const panes = $$('.travel-pane', card);
+    const mode  = targetTab.dataset.travelTab;
+
+    tabs.forEach(t => {
+      const active = t === targetTab;
+      t.classList.toggle('active', active);
+      t.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+
+    panes.forEach(p => {
+      p.classList.toggle('active', p.dataset.travelPane === mode);
+    });
+  }
+
+  function init() {
+    if (!card || !toggle || !panel) return;
+
+    toggle.addEventListener('click', () => {
+      const isOpen = card.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      panel.hidden = !isOpen;
+    });
+
+    $$('.travel-tab', card).forEach(tab => {
+      tab.addEventListener('click', () => switchTab(tab));
+    });
+  }
+
+  return { init };
+})();
 /* ═══════════════════════════════════════════════════════════
    8. APPLY REVEAL CLASSES TO SECTIONS
    ═══════════════════════════════════════════════════════════ */
@@ -574,6 +624,7 @@ function applyRevealClasses() {
     ['.timeline-item',                   'reveal'],
     ['.schedule-actions',                'reveal'],
     ['.venue-card',                      'reveal'],
+    ['.travel-card',                     'reveal'],
     ['.scratch-section .section-header', 'reveal'],
     ['.scratch-container',               'reveal'],
     ['.story-section .section-header',   'reveal'],
@@ -599,6 +650,7 @@ document.addEventListener('DOMContentLoaded', () => {
   PetalsReveal.init();
   StoryCarousel.init();
   ScrollDiscovery.init();
+  TravelGuide.init();
 
   // Envelope opens everything else
   EnvelopeModule.init();

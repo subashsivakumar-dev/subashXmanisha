@@ -2,7 +2,7 @@
 <html lang="hi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#D4AF37" />
   <meta name="description" content="सुभाष एवं मनीषा के पावन विवाह समारोह में आप सपरिवार सादर आमंत्रित हैं - 10 फ़रवरी 2027, सलेम, तमिलनाडु।" />
   <meta property="og:title" content="सुभाष & मनीषा विवाह निमंत्रण पत्र" />
@@ -29,26 +29,25 @@
   <!-- ═══════════════════════════════════════════ -->
   <!--  ENVELOPE ENTRY OVERLAY                     -->
   <!-- ═══════════════════════════════════════════ -->
-  <div id="envelope-overlay" class="envelope-overlay" role="dialog" aria-modal="true" aria-label="विवाह निमंत्रण पत्र - खोलने के लिए स्पर्श करें">
+  <div id="envelope-overlay" class="envelope-overlay" role="dialog" aria-modal="true" aria-label="विवाह निमंत्रण लिफ़ाफ़ा — खोलने के लिए मुहर को स्पर्श करें">
     <div class="envelope-scene">
+      <div class="envelope-stage">
+        <img src="../assets/images/Envelope.png" alt="विवाह निमंत्रण लिफ़ाफ़ा" class="envelope-bg-img" decoding="async" />
 
-      <!-- Wax Seal centered on the real envelope image -->
-      <div class="wax-seal" id="waxSeal" role="button" tabindex="0" aria-label="निमंत्रण पत्र खोलने के लिए सील को स्पर्श करें">
-        <div class="seal-inner">
-          <span class="seal-names">सुभाष &amp; मनीषा</span>
-          <span class="seal-text">खोलने के लिए<br/>स्पर्श करें</span>
+        <!-- Golden Wax Seal layered at the exact flap junction -->
+        <div class="wax-seal" id="waxSeal" role="button" tabindex="0" aria-label="निमंत्रण पत्र खोलने के लिए सुनहरी मुहर को स्पर्श करें">
+          <span class="seal-glow" aria-hidden="true"></span>
+          <img src="../assets/images/seal.png" alt="सुभाष & मनीषा — निमंत्रण खोलें" class="seal-img" decoding="async" />
+          <span class="seal-shine" aria-hidden="true"></span>
         </div>
-        <div class="seal-ring"></div>
       </div>
-
-      <p class="envelope-hint">✨ निमंत्रण पत्र खोलने के लिए सील को स्पर्श करें ✨</p>
     </div>
   </div><!-- /envelope-overlay -->
 
   <!-- ═══════════════════════════════════════════ -->
   <!--  AUDIO                                      -->
   <!-- ═══════════════════════════════════════════ -->
-  <audio id="wedding-music" loop preload="auto">
+  <audio id="wedding-music" loop preload="none">
     <source src="../assets/audio/music.mp3" type="audio/mpeg" />
     <source src="../assets/audio/wedding-music.mp3" type="audio/mpeg" />
   </audio>
@@ -79,7 +78,7 @@
     <section class="hero-section">
       <!-- Background Video -->
       <div class="hero-video-container" aria-hidden="true">
-        <video class="hero-video" id="heroVideo" autoplay muted loop playsinline poster="../assets/images/Royal Purple Indian Wedding Arch.png">
+        <video class="hero-video" id="heroVideo" autoplay muted loop playsinline poster="../assets/images/Royal Purple Indian Wedding Arch.jpg">
           <source src="../assets/videos/hero-vid.mp4" type="video/mp4" />
         </video>
         <div class="hero-video-overlay"></div>
@@ -100,7 +99,7 @@
       <!-- Subash & Manisha Golden Wedding Logo -->
       <div class="hero-logo-wrapper" aria-label="सुभाष &amp; मनीषा">
         <h1 class="sr-only">सुभाष &amp; मनीषा विवाह</h1>
-        <img src="../assets/images/Subash & Manisha Golden Wedding Logo.png" alt="सुभाष & मनीषा" class="hero-wedding-logo" />
+        <img src="../assets/images/Subash & Manisha Golden Wedding Logo.png" alt="सुभाष & मनीषा" class="hero-wedding-logo" decoding="async" />
       </div>
 
       <!-- Date & Location pill -->
@@ -382,11 +381,12 @@
            target="_blank"
            rel="noopener noreferrer"
            class="venue-card"
-           aria-label="प्रीतिभोज स्थल गूगल मैप्स">
+           aria-label="प्रीतिभोज: रोहिणी महल गूगल मैप्स">
           <div class="venue-icon" aria-hidden="true">🎊</div>
           <div class="venue-details">
-            <h3 class="venue-name">प्रीतिभोज स्थल</h3>
+            <h3 class="venue-name">प्रीतिभोज: रोहिणी महल (Rohini Mahal)</h3>
             <p class="venue-address">9 फ़रवरी, 2027 • सायं 7:00 बजे के पश्चात</p>
+            <p class="venue-subaddress">3/265, कार्तिक नगर, अरियानूर, तमिलनाडु 636308</p>
             <span class="venue-map-cta">📍 गूगल मैप्स में देखें ↗</span>
           </div>
         </a>
@@ -395,14 +395,110 @@
            target="_blank"
            rel="noopener noreferrer"
            class="venue-card"
-           aria-label="विवाह मुहूर्त स्थल गूगल मैप्स">
+           aria-label="शुभ मुहूर्त: सेंद्राय पेरुमल मंदिर गूगल मैप्स">
           <div class="venue-icon" aria-hidden="true">🪔</div>
           <div class="venue-details">
-            <h3 class="venue-name">शुभ मुहूर्त स्थल</h3>
+            <h3 class="venue-name">शुभ मुहूर्त: सेंद्राय पेरुमल मंदिर</h3>
             <p class="venue-address">10 फ़रवरी, 2027 • प्रातः 4:30 – 6:00</p>
+            <p class="venue-subaddress">H26M+HH2, राक्कीपट्टी, तमिलनाडु 637504</p>
             <span class="venue-map-cta">📍 गूगल मैप्स में देखें ↗</span>
           </div>
         </a>
+      </div>
+
+      <!-- Expandable Travel Guide (From Bengaluru) -->
+      <div class="travel-card" id="travelCard">
+        <button type="button" class="travel-toggle" id="travelToggle" aria-expanded="false" aria-controls="travelPanel">
+          <span class="travel-toggle-icon" aria-hidden="true">🧭</span>
+          <span class="travel-toggle-text">
+            <span class="travel-toggle-title" style="display:block;">कैसे पहुँचें (बेंगलुरु से)</span>
+            <span class="travel-toggle-sub" style="display:block;">कार (~4.5 घंटे) • ट्रेन • बस</span>
+          </span>
+          <span class="travel-toggle-chevron">मार्गदर्शिका<span class="travel-chevron-arrow" aria-hidden="true">▾</span></span>
+        </button>
+
+        <div class="travel-panel" id="travelPanel" hidden>
+          <div class="travel-tabs" role="tablist" aria-label="यात्रा विकल्प">
+            <button type="button" class="travel-tab active" role="tab" aria-selected="true" data-travel-tab="car">🚗 कार / टैक्सी</button>
+            <button type="button" class="travel-tab" role="tab" aria-selected="false" data-travel-tab="train">🚂 ट्रेन</button>
+            <button type="button" class="travel-tab" role="tab" aria-selected="false" data-travel-tab="bus">🚌 बस</button>
+          </div>
+
+          <div class="travel-pane active" role="tabpanel" data-travel-pane="car">
+            <div class="travel-info-box">
+              <span class="travel-tag-badge">1. कार या टैक्सी द्वारा (सबसे आसान)</span>
+              <p><strong>मार्ग:</strong> होसूर → कृष्णगिरि → धर्मपुरी होते हुए <strong>NH 844</strong> और <strong>NH 44</strong> से सलेम की ओर जाएँ।</p>
+              <p><strong>समय:</strong> ~4 घंटे 35–45 मिनट (~196–204 किमी; टोल ~₹960)।</p>
+              <p><strong>प्रीतिभोज:</strong> Rohini Mahal (3/265, कार्तिक नगर, अरियानूर, तमिलनाडु 636308)</p>
+              <p><strong>मुहूर्त:</strong> Sendraya Perumal Temple (H26M+HH2, राक्कीपट्टी, तमिलनाडु 637504)</p>
+            </div>
+          </div>
+
+          <div class="travel-pane" role="tabpanel" data-travel-pane="train">
+            <div class="travel-info-box">
+              <span class="travel-tag-badge">2. ट्रेन द्वारा (बेंगलुरु → सलेम जंक्शन SA)</span>
+                <p class="travel-group-title">दिन की ट्रेनें</p>
+                <div class="train-list">
+                  <div class="train-item">
+                    <div class="train-name"><span class="train-no">26651</span>Ernakulam Vande Bharat</div>
+                    <div class="train-time">प्रस्थान KSR Bengaluru (SBC) 05:10 AM → आगमन सलेम 08:02 AM</div>
+                    <span class="train-note">बुधवार छोड़कर प्रतिदिन</span>
+                  </div>
+                  <div class="train-item">
+                    <div class="train-name"><span class="train-no">16377</span>Ernakulam Express</div>
+                    <div class="train-time">प्रस्थान KSR Bengaluru (SBC) 06:10 AM → आगमन सलेम 10:02 AM</div>
+                  </div>
+                  <div class="train-item">
+                    <div class="train-name"><span class="train-no">20672</span>Madurai Vande Bharat</div>
+                    <div class="train-time">प्रस्थान Bengaluru Cantt. (BNC) 01:30 PM → आगमन सलेम 04:32 PM</div>
+                    <span class="train-note">मंगलवार छोड़कर प्रतिदिन</span>
+                  </div>
+                  <div class="train-item">
+                    <div class="train-name"><span class="train-no">22665</span>SBC–CBE Uday Express</div>
+                    <div class="train-time">प्रस्थान KSR Bengaluru (SBC) 02:15 PM → आगमन सलेम 06:02 PM</div>
+                  </div>
+                  <div class="train-item">
+                    <div class="train-name"><span class="train-no">20641</span>Coimbatore Vande Bharat</div>
+                    <div class="train-time">प्रस्थान Bengaluru Cantt. (BNC) 02:20 PM → आगमन सलेम 05:52 PM</div>
+                    <span class="train-note">गुरुवार छोड़कर प्रतिदिन</span>
+                  </div>
+                </div>
+
+                <p class="travel-group-title">रात्रि ट्रेनें</p>
+                <div class="train-list">
+                  <div class="train-item">
+                    <div class="train-name"><span class="train-no">16527</span>Yesvantpur–Kannur Express</div>
+                    <div class="train-time">प्रस्थान Yesvantpur (YPR) 08:00 PM → आगमन सलेम 12:32 AM (+1 दिन)</div>
+                  </div>
+                  <div class="train-item">
+                    <div class="train-name"><span class="train-no">16526</span>Kanyakumari Express</div>
+                    <div class="train-time">प्रस्थान KSR Bengaluru (SBC) 08:10 PM → आगमन सलेम 12:22 AM (+1 दिन)</div>
+                  </div>
+                  <div class="train-item">
+                    <div class="train-name"><span class="train-no">16236</span>Tuticorin Express</div>
+                    <div class="train-time">प्रस्थान KSR Bengaluru (SBC) 09:15 PM → आगमन सलेम 02:07 AM (+1 दिन)</div>
+                  </div>
+                  <div class="train-item">
+                    <div class="train-name"><span class="train-no">11013</span>LTT–Coimbatore Express</div>
+                    <div class="train-time">प्रस्थान KSR Bengaluru (SBC) 09:50 PM → आगमन सलेम 03:25 AM (+1 दिन)</div>
+                  </div>
+                </div>              <div class="travel-lastmile">
+                <strong>सलेम जंक्शन (SA) से:</strong> सीधे <strong>Rohini Mahal (अरियानूर)</strong> या <strong>Sendraya Perumal Temple (राक्कीपट्टी)</strong> के लिए कैब या ऑटो लें।
+              </div>
+            </div>
+          </div>
+
+          <div class="travel-pane" role="tabpanel" data-travel-pane="bus">
+            <div class="travel-info-box">
+              <span class="travel-tag-badge">3. बस द्वारा (बेंगलुरु → सलेम)</span>
+              <p>बेंगलुरु से सलेम के लिए <strong>KSRTC, TNSTC या निजी बस</strong> लें (~4 से 5.5 घंटे)।</p>
+              <p><strong>प्रीतिभोज (Rohini Mahal) के लिए:</strong> यदि बस <strong>अरियानूर</strong> में रुकती है तो वहीं उतरें, अन्यथा <strong>सलेम न्यू बस स्टैंड</strong> पर उतरकर अरियानूर के लिए ऑटो, कैब या लोकल बस लें।</p>
+              <p><strong>मुहूर्त (Sendraya Perumal Temple) के लिए:</strong> <strong>सलेम न्यू बस स्टैंड</strong> पर उतरकर <strong>राक्कीपट्टी</strong> के लिए ऑटो या कैब लें।</p>
+            </div>
+          </div>
+
+          <p class="travel-disclaimer">कृपया 10 फ़रवरी 2027 से पहले IRCTC / बुकिंग ऐप्स पर लाइव ट्रेन और बस समय अवश्य जांच लें।</p>
+        </div>
       </div>
     </section>
 
@@ -557,7 +653,7 @@
       <div class="footer-ornament" aria-hidden="true">❧</div>
 
       <div class="footer-logo-wrapper" aria-label="सुभाष &amp; मनीषा">
-        <img src="../assets/images/Subash & Manisha Golden Wedding Logo.png" alt="सुभाष & मनीषा" class="footer-wedding-logo" />
+        <img src="../assets/images/Subash & Manisha Golden Wedding Logo.png" alt="सुभाष & मनीषा" class="footer-wedding-logo" loading="lazy" decoding="async" />
       </div>
 
       <h2 class="footer-title">हमारे आनंद में सम्मिलित हों</h2>

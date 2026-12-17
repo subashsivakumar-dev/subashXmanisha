@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#D4AF37" />
   <meta name="description" content="01010011 01110101 01100010 01100001 01110011 01101000 & 01001101 01100001 01101110 01101001 01110011 01101001 // Subash & Manisha Union.commit() — Feb 10, 2027" />
   <meta property="og:title" content="01010011 & 01001101 — Binary Wedding Protocol" />
@@ -17,41 +17,298 @@
 
   <link rel="stylesheet" href="../assets/css/style.css" />
   <style>
-    /* Subtle dev/binary touches that preserve luxury wedding aesthetic */
+    /* Complete mobile-responsive styling for Binary edition sections */
     .binary-code {
       font-family: 'JetBrains Mono', monospace;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.3px;
     }
     .binary-tag {
       display: inline-block;
-      font-size: 11px;
-      color: var(--gold-light);
-      background: rgba(212, 175, 55, 0.12);
-      border: 1px solid rgba(212, 175, 55, 0.35);
-      border-radius: 4px;
-      padding: 2px 7px;
-      margin-bottom: 6px;
+      font-size: 10.5px;
+      color: var(--text-gold);
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      border-radius: 999px;
+      padding: 4px 12px;
+      margin-bottom: 10px;
       font-family: 'JetBrains Mono', monospace;
     }
     .binary-comment {
-      color: rgba(245, 231, 178, 0.75);
+      color: var(--charcoal-light);
       font-style: italic;
       font-size: 13px;
     }
+    .family-card {
+      padding: 24px 20px 28px;
+      text-align: center;
+    }
+    .family-role {
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--text-gold);
+      margin-bottom: 4px;
+    }
+    .person-name {
+      font-family: var(--font-display);
+      font-size: clamp(24px, 7vw, 30px);
+      font-weight: 700;
+      color: var(--charcoal);
+      margin-bottom: 4px;
+    }
+    .bride-card .person-name {
+      color: var(--burgundy);
+    }
+    .role-desc {
+      font-size: 12px;
+      color: var(--text-gold);
+      margin-bottom: 12px;
+    }
+    .parents-label {
+      margin: 10px 0 6px;
+      font-size: 12px;
+    }
+    .parent-names {
+      font-family: var(--font-serif);
+      font-size: 15.5px;
+      font-weight: 600;
+      color: var(--charcoal);
+      margin-bottom: 8px;
+      line-height: 1.4;
+    }
+    .family-roots {
+      font-size: 12px;
+    }
+    .family-union-badge {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 0;
+    }
+    .family-union-badge .badge-text {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      color: var(--burgundy);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .events-section {
+      padding: 0 16px 32px;
+    }
+    .section-eyebrow {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--text-gold);
+      margin-bottom: 6px;
+    }
+    .events-timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .event-card {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: var(--ivory-dark);
+      border: var(--border-gold);
+      border-radius: var(--radius-card);
+      padding: 18px;
+      box-shadow: var(--shadow-soft);
+    }
+    .event-time-badge {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 6px;
+      align-self: flex-start;
+      background: var(--charcoal);
+      color: var(--gold-light);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .event-ampm {
+      font-size: 10px;
+      color: var(--gold);
+    }
+    .event-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--burgundy);
+      margin-bottom: 4px;
+    }
+    .event-name {
+      font-family: var(--font-display);
+      font-size: clamp(17px, 4.8vw, 20px);
+      color: var(--charcoal);
+      margin-bottom: 4px;
+    }
+    .event-time-full {
+      font-size: 12px;
+      color: var(--text-gold);
+      margin-bottom: 8px;
+    }
+    .event-desc {
+      font-family: var(--font-serif);
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: var(--charcoal-light);
+      margin-bottom: 6px;
+    }
+    .event-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    @media (min-width: 440px) {
+      .event-actions {
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+      .event-actions .btn-primary { flex: 1 1 100%; }
+      .event-actions .btn-secondary { flex: 1 1 calc(50% - 5px); }
+    }
+    .btn-primary,
+    .btn-secondary,
+    .btn-share {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-family: var(--font-body);
+      font-size: 13.5px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #4285F4 0%, #3367D6 100%);
+      color: #FFF;
+      box-shadow: 0 4px 16px rgba(66,133,244,0.35);
+    }
+    .btn-secondary {
+      background: linear-gradient(135deg, var(--charcoal) 0%, #1A1A1A 100%);
+      color: var(--gold);
+      border: var(--border-gold);
+    }
+    .from-hearts-section {
+      padding: 0 16px 32px;
+    }
+    .scratch-message {
+      flex-direction: column;
+    }
+    .hearts-letterhead {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .hearts-title {
+      font-size: clamp(14px, 4vw, 17px);
+      color: var(--charcoal);
+    }
+    .hearts-signoff,
+    .hearts-family,
+    .hearts-subfamily {
+      font-size: 13px;
+      color: var(--charcoal-light);
+      margin-top: 4px;
+    }
+    .hearts-family {
+      font-weight: 700;
+      color: var(--burgundy);
+    }
     .code-block-hearts {
+      width: 100%;
       text-align: left;
-      background: rgba(30, 10, 20, 0.65);
-      border: 1px solid rgba(212, 175, 55, 0.3);
+      background: rgba(30, 10, 20, 0.88);
+      border: 1px solid rgba(212, 175, 55, 0.35);
       border-radius: 10px;
-      padding: 16px 18px;
-      margin: 12px 0;
+      padding: 14px 16px;
+      margin: 10px 0;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 12.5px;
-      line-height: 1.65;
+      font-size: clamp(11.5px, 3.1vw, 12.5px);
+      line-height: 1.6;
       color: #F8F5EE;
       overflow-x: auto;
+      word-break: break-word;
     }
-  </style>
+    .slide-card {
+      background: var(--ivory-dark);
+      border: var(--border-gold);
+      border-radius: var(--radius-card);
+      padding: 24px 18px;
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+    }
+    .slide-badge {
+      display: inline-block;
+      font-size: 11px;
+      color: var(--text-gold);
+      background: rgba(212, 175, 55, 0.14);
+      border: var(--border-gold);
+      border-radius: 999px;
+      padding: 4px 12px;
+      margin-bottom: 12px;
+    }
+    .slide-icon-wrap {
+      font-size: 36px;
+      margin-bottom: 10px;
+    }
+    .slide-heading {
+      font-family: var(--font-display);
+      font-size: clamp(17px, 4.8vw, 20px);
+      color: var(--charcoal);
+      margin-bottom: 10px;
+      overflow-wrap: break-word;
+    }
+    .slide-date {
+      display: inline-block;
+      margin-top: 12px;
+      font-size: 11px;
+      color: var(--burgundy);
+    }
+    .footer-verse {
+      color: var(--gold-light);
+      line-height: 1.6;
+      margin-bottom: 16px;
+      overflow-wrap: anywhere;
+    }
+    .footer-share {
+      margin: 20px 0;
+    }
+    .btn-share {
+      background: linear-gradient(135deg, #25D366 0%, #1DA851 100%);
+      color: #FFF;
+      max-width: 100%;
+    }
+    .footer-copyright {
+      color: rgba(255, 255, 255, 0.55);
+      line-height: 1.6;
+      margin-top: 12px;
+    }
+    .hero-scroll-indicator {
+      flex-direction: column;
+      gap: 4px;
+      color: var(--gold-light);
+    }
+    .scroll-indicator-arrow {
+      font-size: 14px;
+      line-height: 1;
+      color: var(--gold-light);
+    }  </style>
 </head>
 <body>
 
@@ -65,26 +322,25 @@
   <!-- ═══════════════════════════════════════════ -->
   <!--  ENVELOPE ENTRY OVERLAY                     -->
   <!-- ═══════════════════════════════════════════ -->
-  <div id="envelope-overlay" class="envelope-overlay" role="dialog" aria-modal="true" aria-label="Binary Envelope - Tap seal to execute">
+  <div id="envelope-overlay" class="envelope-overlay" role="dialog" aria-modal="true" aria-label="Binary Invitation Envelope — Tap seal to execute">
     <div class="envelope-scene">
+      <div class="envelope-stage">
+        <img src="../assets/images/Envelope.png" alt="Madhubani Wedding Invitation Envelope" class="envelope-bg-img" decoding="async" />
 
-      <!-- Wax Seal centered on the real envelope image -->
-      <div class="wax-seal" id="waxSeal" role="button" tabindex="0" aria-label="Tap seal to execute wedding protocol">
-        <div class="seal-inner">
-          <span class="seal-names binary-code" style="font-size: 10.5px;">01010011 &amp; 01001101</span>
-          <span class="seal-text binary-code">EXECUTE<br/>MAIN()</span>
+        <!-- Golden Wax Seal layered at the exact flap junction -->
+        <div class="wax-seal" id="waxSeal" role="button" tabindex="0" aria-label="Tap the golden wax seal to open invitation runtime">
+          <span class="seal-glow" aria-hidden="true"></span>
+          <img src="../assets/images/seal.png" alt="Subash & Manisha — Execute Open Invitation" class="seal-img" decoding="async" />
+          <span class="seal-shine" aria-hidden="true"></span>
         </div>
-        <div class="seal-ring"></div>
       </div>
-
-      <p class="envelope-hint binary-code">⚡ Tap the seal to boot wedding runtime ⚡</p>
     </div>
   </div><!-- /envelope-overlay -->
 
   <!-- ═══════════════════════════════════════════ -->
   <!--  AUDIO                                      -->
   <!-- ═══════════════════════════════════════════ -->
-  <audio id="wedding-music" loop preload="auto">
+  <audio id="wedding-music" loop preload="none">
     <source src="../assets/audio/music.mp3" type="audio/mpeg" />
     <source src="../assets/audio/wedding-music.mp3" type="audio/mpeg" />
   </audio>
@@ -115,9 +371,8 @@
     <section class="hero-section">
       <!-- Background Video -->
       <div class="hero-video-container" aria-hidden="true">
-        <video class="hero-video" id="heroVideo" autoplay muted loop playsinline poster="../assets/images/Royal Purple Indian Wedding Arch.png">
+        <video class="hero-video" id="heroVideo" autoplay muted loop playsinline poster="../assets/images/Royal Purple Indian Wedding Arch.jpg">
           <source src="../assets/videos/hero-vid.mp4" type="video/mp4" />
-          <source src="../assets/images/hero-vid.mp4" type="video/mp4" />
         </video>
         <div class="hero-video-overlay"></div>
       </div>
@@ -137,7 +392,7 @@
       <!-- Subash & Manisha Golden Wedding Logo -->
       <div class="hero-logo-wrapper" aria-label="Subash & Manisha">
         <h1 class="sr-only">Subash &amp; Manisha Binary Wedding Protocol</h1>
-        <img src="../assets/images/Subash & Manisha Golden Wedding Logo.png" alt="Subash & Manisha" class="hero-wedding-logo" />
+        <img src="../assets/images/Subash & Manisha Golden Wedding Logo.png" alt="Subash & Manisha" class="hero-wedding-logo" decoding="async" />
       </div>
 
       <!-- Date & Location pill with binary & human formats -->
@@ -262,7 +517,7 @@
               High throughput banquet celebration with music, feast protocols, photo frames, and greetings from both family clusters.
             </p>
             <div class="event-meta-row">
-              <a href="https://maps.app.goo.gl/31Eimq4xvQ6zTLiJ6" target="_blank" rel="noopener noreferrer" class="timeline-venue-link binary-code">📍 Reception GPS Node ↗</a>
+              <a href="https://maps.app.goo.gl/31Eimq4xvQ6zTLiJ6" target="_blank" rel="noopener noreferrer" class="timeline-venue-link binary-code">📍 Rohini Mahal (Ariyanur) ↗</a>
             </div>
           </div>
         </div>
@@ -281,7 +536,7 @@
               The sacred Vedic knot tying ritual. Tamil Vedic hymns and Mithila blessings compiled in atomic transaction with zero rollback.
             </p>
             <div class="event-meta-row">
-              <a href="https://maps.app.goo.gl/ZZyrjQHhV51wQYVn7" target="_blank" rel="noopener noreferrer" class="timeline-venue-link binary-code">📍 Muhurtham GPS Node ↗</a>
+              <a href="https://maps.app.goo.gl/ZZyrjQHhV51wQYVn7" target="_blank" rel="noopener noreferrer" class="timeline-venue-link binary-code">📍 Sendraya Perumal Temple ↗</a>
             </div>
           </div>
         </div>
@@ -308,6 +563,101 @@
           <span class="btn-icon">🗺️</span>
           <span>Muhurtham GPS</span>
         </a>
+      </div>
+
+      <!-- Expandable Travel Routing Guide (From Bengaluru) -->
+      <div class="travel-card" id="travelCard">
+        <button type="button" class="travel-toggle" id="travelToggle" aria-expanded="false" aria-controls="travelPanel">
+          <span class="travel-toggle-icon" aria-hidden="true">🧭</span>
+          <span class="travel-toggle-text">
+            <span class="travel-toggle-title binary-code" style="display:block;">route_planner --from=BLR</span>
+            <span class="travel-toggle-sub" style="display:block;">Car (~4.5 hrs) • Trains • Bus → Salem</span>
+          </span>
+          <span class="travel-toggle-chevron binary-code">open()<span class="travel-chevron-arrow" aria-hidden="true">▾</span></span>
+        </button>
+
+        <div class="travel-panel" id="travelPanel" hidden>
+          <div class="travel-tabs" role="tablist" aria-label="Transport protocols">
+            <button type="button" class="travel-tab active" role="tab" aria-selected="true" data-travel-tab="car">🚗 Car</button>
+            <button type="button" class="travel-tab" role="tab" aria-selected="false" data-travel-tab="train">🚂 Train</button>
+            <button type="button" class="travel-tab" role="tab" aria-selected="false" data-travel-tab="bus">🚌 Bus</button>
+          </div>
+
+          <div class="travel-pane active" role="tabpanel" data-travel-pane="car">
+            <div class="travel-info-box">
+              <span class="travel-tag-badge">1. By Car or Taxi (Low Latency)</span>
+              <p><strong>Route:</strong> NH 844 &amp; NH 44 toward Salem (Hosur → Krishnagiri → Dharmapuri).</p>
+              <p><strong>Runtime:</strong> ~4 hrs 35–45 mins (~196–204 km; ~₹960 tolls).</p>
+              <p><strong>Reception Node:</strong> Rohini Mahal (3/265, Karthick Nagar, Ariyanur, TN 636308)</p>
+              <p><strong>Muhurtham Node:</strong> Sendraya Perumal Temple (H26M+HH2, Rakkipatti, TN 637504)</p>
+            </div>
+          </div>
+
+          <div class="travel-pane" role="tabpanel" data-travel-pane="train">
+            <div class="travel-info-box">
+              <span class="travel-tag-badge">2. By Train (BLR → Salem Junction SA)</span>
+                <p class="travel-group-title">// DAY_THREADS (SBC / BNC → SA)</p>
+                <div class="train-list">
+                  <div class="train-item">
+                    <div class="train-name"><span class="train-no">26651</span>Ernakulam Vande Bharat</div>
+                    <div class="train-time">Departs KSR Bengaluru (SBC) 05:10 AM → Arrives Salem 08:02 AM</div>
+                    <span class="train-note">Runs daily except Wednesdays</span>
+                  </div>
+                  <div class="train-item">
+                    <div class="train-name"><span class="train-no">16377</span>Ernakulam Express</div>
+                    <div class="train-time">Departs KSR Bengaluru (SBC) 06:10 AM → Arrives Salem 10:02 AM</div>
+                  </div>
+                  <div class="train-item">
+                    <div class="train-name"><span class="train-no">20672</span>Madurai Vande Bharat</div>
+                    <div class="train-time">Departs Bengaluru Cantt. (BNC) 01:30 PM → Arrives Salem 04:32 PM</div>
+                    <span class="train-note">Runs daily except Tuesdays</span>
+                  </div>
+                  <div class="train-item">
+                    <div class="train-name"><span class="train-no">22665</span>SBC–CBE Uday Express</div>
+                    <div class="train-time">Departs KSR Bengaluru (SBC) 02:15 PM → Arrives Salem 06:02 PM</div>
+                  </div>
+                  <div class="train-item">
+                    <div class="train-name"><span class="train-no">20641</span>Coimbatore Vande Bharat</div>
+                    <div class="train-time">Departs Bengaluru Cantt. (BNC) 02:20 PM → Arrives Salem 05:52 PM</div>
+                    <span class="train-note">Runs daily except Thursdays</span>
+                  </div>
+                </div>
+
+                <p class="travel-group-title">// OVERNIGHT_THREADS (YPR / SBC → SA)</p>
+                <div class="train-list">
+                  <div class="train-item">
+                    <div class="train-name"><span class="train-no">16527</span>Yesvantpur–Kannur Express</div>
+                    <div class="train-time">Departs Yesvantpur (YPR) 08:00 PM → Arrives Salem 12:32 AM (+1 day)</div>
+                  </div>
+                  <div class="train-item">
+                    <div class="train-name"><span class="train-no">16526</span>Kanyakumari Express</div>
+                    <div class="train-time">Departs KSR Bengaluru (SBC) 08:10 PM → Arrives Salem 12:22 AM (+1 day)</div>
+                  </div>
+                  <div class="train-item">
+                    <div class="train-name"><span class="train-no">16236</span>Tuticorin Express</div>
+                    <div class="train-time">Departs KSR Bengaluru (SBC) 09:15 PM → Arrives Salem 02:07 AM (+1 day)</div>
+                  </div>
+                  <div class="train-item">
+                    <div class="train-name"><span class="train-no">11013</span>LTT–Coimbatore Express</div>
+                    <div class="train-time">Departs KSR Bengaluru (SBC) 09:50 PM → Arrives Salem 03:25 AM (+1 day)</div>
+                  </div>
+                </div>              <div class="travel-lastmile">
+                <strong>From Salem Junction (SA):</strong> Spawn cab or auto directly to <strong>Rohini Mahal (Ariyanur)</strong> or <strong>Sendraya Perumal Temple (Rakkipatti)</strong>.
+              </div>
+            </div>
+          </div>
+
+          <div class="travel-pane" role="tabpanel" data-travel-pane="bus">
+            <div class="travel-info-box">
+              <span class="travel-tag-badge">3. By Bus (Bengaluru → Salem)</span>
+              <p>Board KSRTC, TNSTC, or private bus to Salem (~4 to 5.5 hrs).</p>
+              <p><strong>Reception (Rohini Mahal):</strong> Exit at <strong>Ariyanur</strong> if supported, else drop at <strong>Salem New Bus Stand</strong> and take auto/cab/local bus to Ariyanur.</p>
+              <p><strong>Muhurtham (Sendraya Perumal Temple):</strong> Drop at <strong>Salem New Bus Stand</strong> and take auto/cab to <strong>Rakkipatti</strong>.</p>
+            </div>
+          </div>
+
+          <p class="travel-disclaimer">// Verify live train &amp; bus schedules on IRCTC/booking APIs before 2027-02-10.</p>
+        </div>
       </div>
     </section>
 
@@ -356,6 +706,10 @@
 
         <!-- Falling Petals Veil Layer -->
         <div class="petals-veil" id="petalsVeil" aria-hidden="true">
+          <div class="petals-backdrop">
+            <div class="veil-shimmer"></div>
+            <div class="veil-floral-crest">🪷</div>
+          </div>
           <div class="petals-layer" id="petalsLayer"></div>
         </div>
 
@@ -387,7 +741,7 @@
         <div class="carousel-track" id="carouselTrack">
 
           <!-- Slide 1 -->
-          <div class="carousel-slide active" role="group" aria-label="Commit 1 of 4: Initial Ping">
+          <div class="story-slide active" role="group" aria-label="Commit 1 of 4: Initial Ping">
             <div class="slide-card">
               <span class="slide-badge binary-code">commit 0001: 01010011</span>
               <div class="slide-icon-wrap">
@@ -402,7 +756,7 @@
           </div>
 
           <!-- Slide 2 -->
-          <div class="carousel-slide" role="group" aria-label="Commit 2 of 4: Infinite Loops">
+          <div class="story-slide" role="group" aria-label="Commit 2 of 4: Infinite Loops">
             <div class="slide-card">
               <span class="slide-badge binary-code">commit 0002: 01001101</span>
               <div class="slide-icon-wrap">
@@ -417,7 +771,7 @@
           </div>
 
           <!-- Slide 3 -->
-          <div class="carousel-slide" role="group" aria-label="Commit 3 of 4: Git Merge">
+          <div class="story-slide" role="group" aria-label="Commit 3 of 4: Git Merge">
             <div class="slide-card">
               <span class="slide-badge binary-code">commit 0003: 01101101</span>
               <div class="slide-icon-wrap">
@@ -432,7 +786,7 @@
           </div>
 
           <!-- Slide 4 -->
-          <div class="carousel-slide" role="group" aria-label="Commit 4 of 4: Production v1.0">
+          <div class="story-slide" role="group" aria-label="Commit 4 of 4: Production v1.0">
             <div class="slide-card">
               <span class="slide-badge binary-code">commit 0004: 01010111</span>
               <div class="slide-icon-wrap">
@@ -468,7 +822,7 @@
 
       <!-- Footer Golden Logo -->
       <div class="footer-logo-wrapper">
-        <img src="../assets/images/Subash & Manisha Golden Wedding Logo.png" alt="Subash & Manisha" class="footer-wedding-logo" />
+        <img src="../assets/images/Subash & Manisha Golden Wedding Logo.png" alt="Subash & Manisha" class="footer-wedding-logo" loading="lazy" decoding="async" />
       </div>
 
       <p class="footer-verse binary-code" style="font-size: 13px;">

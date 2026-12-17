@@ -2,7 +2,7 @@
 <html lang="ta">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#D4AF37" />
   <meta name="description" content="சுபாஷ் & மனிஷா தம்பதியரின் திருமண நன்நாளை கொண்டாட உங்களை அன்புடன் அழைக்கிறோம் - 10 பிப்ரவரி 2027, சேலம், தமிழ்நாடு." />
   <meta property="og:title" content="சுபாஷ் & மனிஷா திருமண அழைப்பிதழ்" />
@@ -29,26 +29,25 @@
   <!-- ═══════════════════════════════════════════ -->
   <!--  ENVELOPE ENTRY OVERLAY                     -->
   <!-- ═══════════════════════════════════════════ -->
-  <div id="envelope-overlay" class="envelope-overlay" role="dialog" aria-modal="true" aria-label="திருமண அழைப்பிதழ் - திறக்க தொடுக">
+  <div id="envelope-overlay" class="envelope-overlay" role="dialog" aria-modal="true" aria-label="திருமண அழைப்பிதழ் உறை — திறக்க முத்திரையைத் தொடவும்">
     <div class="envelope-scene">
+      <div class="envelope-stage">
+        <img src="../assets/images/Envelope.png" alt="திருமண அழைப்பிதழ் உறை" class="envelope-bg-img" decoding="async" />
 
-      <!-- Wax Seal centered on the real envelope image -->
-      <div class="wax-seal" id="waxSeal" role="button" tabindex="0" aria-label="அழைப்பிதழை திறக்க தொடுக">
-        <div class="seal-inner">
-          <span class="seal-names">சுபாஷ் &amp; மனிஷா</span>
-          <span class="seal-text">திறக்க<br/>தொடுக</span>
+        <!-- Golden Wax Seal layered at the exact flap junction -->
+        <div class="wax-seal" id="waxSeal" role="button" tabindex="0" aria-label="அழைப்பிதழைத் திறக்க தங்க மெழுகு முத்திரையைத் தொடவும்">
+          <span class="seal-glow" aria-hidden="true"></span>
+          <img src="../assets/images/seal.png" alt="சுபாஷ் & மனிஷா — அழைப்பிதழைத் திறக்கவும்" class="seal-img" decoding="async" />
+          <span class="seal-shine" aria-hidden="true"></span>
         </div>
-        <div class="seal-ring"></div>
       </div>
-
-      <p class="envelope-hint">✨ திறக்க முத்திரையைத் தொடவும் ✨</p>
     </div>
   </div><!-- /envelope-overlay -->
 
   <!-- ═══════════════════════════════════════════ -->
   <!--  AUDIO                                      -->
   <!-- ═══════════════════════════════════════════ -->
-  <audio id="wedding-music" loop preload="auto">
+  <audio id="wedding-music" loop preload="none">
     <source src="../assets/audio/music.mp3" type="audio/mpeg" />
     <source src="../assets/audio/wedding-music.mp3" type="audio/mpeg" />
   </audio>
@@ -79,7 +78,7 @@
     <section class="hero-section">
       <!-- Background Video -->
       <div class="hero-video-container" aria-hidden="true">
-        <video class="hero-video" id="heroVideo" autoplay muted loop playsinline poster="../assets/images/Royal Purple Indian Wedding Arch.png">
+        <video class="hero-video" id="heroVideo" autoplay muted loop playsinline poster="../assets/images/Royal Purple Indian Wedding Arch.jpg">
           <source src="../assets/videos/hero-vid.mp4" type="video/mp4" />
         </video>
         <div class="hero-video-overlay"></div>
@@ -100,7 +99,7 @@
       <!-- Subash & Manisha Golden Wedding Logo -->
       <div class="hero-logo-wrapper" aria-label="சுபாஷ் &amp; மனிஷா">
         <h1 class="sr-only">சுபாஷ் &amp; மனிஷா திருமணம்</h1>
-        <img src="../assets/images/Subash & Manisha Golden Wedding Logo.png" alt="சுபாஷ் & மனிஷா" class="hero-wedding-logo" />
+        <img src="../assets/images/Subash & Manisha Golden Wedding Logo.png" alt="சுபாஷ் & மனிஷா" class="hero-wedding-logo" decoding="async" />
       </div>
 
       <!-- Date & Location pill -->
@@ -382,11 +381,12 @@
            target="_blank"
            rel="noopener noreferrer"
            class="venue-card"
-           aria-label="வரவேற்பு மண்டபம் கூகிள் மேப்ஸ்">
+           aria-label="வரவேற்பு: ரோகிணி மஹால் கூகிள் மேப்ஸ்">
           <div class="venue-icon" aria-hidden="true">🎊</div>
           <div class="venue-details">
-            <h3 class="venue-name">வரவேற்பு மண்டபம்</h3>
+            <h3 class="venue-name">வரவேற்பு: ரோகிணி மஹால் (Rohini Mahal)</h3>
             <p class="venue-address">பிப்ரவரி 9, 2027 • இரவு 7:00 மணி முதல்</p>
+            <p class="venue-subaddress">3/265, கார்த்திக் நகர், அரியானூர், தமிழ்நாடு 636308</p>
             <span class="venue-map-cta">📍 கூகிள் மேப்ஸில் பார்க்க ↗</span>
           </div>
         </a>
@@ -395,14 +395,110 @@
            target="_blank"
            rel="noopener noreferrer"
            class="venue-card"
-           aria-label="முகூர்த்த மண்டபம் கூகிள் மேப்ஸ்">
+           aria-label="முகூர்த்தம்: சென்ராய பெருமாள் கோவில் கூகிள் மேப்ஸ்">
           <div class="venue-icon" aria-hidden="true">🪔</div>
           <div class="venue-details">
-            <h3 class="venue-name">முகூர்த்த மண்டபம்</h3>
+            <h3 class="venue-name">முகூர்த்தம்: சென்ராய பெருமாள் கோவில்</h3>
             <p class="venue-address">பிப்ரவரி 10, 2027 • அதிகாலை 4:30 – 6:00</p>
+            <p class="venue-subaddress">H26M+HH2, ராக்கிப்பட்டி, தமிழ்நாடு 637504</p>
             <span class="venue-map-cta">📍 கூகிள் மேப்ஸில் பார்க்க ↗</span>
           </div>
         </a>
+      </div>
+
+      <!-- Expandable Travel Guide (From Bengaluru) -->
+      <div class="travel-card" id="travelCard">
+        <button type="button" class="travel-toggle" id="travelToggle" aria-expanded="false" aria-controls="travelPanel">
+          <span class="travel-toggle-icon" aria-hidden="true">🧭</span>
+          <span class="travel-toggle-text">
+            <span class="travel-toggle-title" style="display:block;">வருகை வழிமுறைகள் (பெங்களூரிலிருந்து)</span>
+            <span class="travel-toggle-sub" style="display:block;">கார் (~4.5 மணி) • ரயில் • பேருந்து</span>
+          </span>
+          <span class="travel-toggle-chevron">வழிகாட்டி<span class="travel-chevron-arrow" aria-hidden="true">▾</span></span>
+        </button>
+
+        <div class="travel-panel" id="travelPanel" hidden>
+          <div class="travel-tabs" role="tablist" aria-label="பயண முறைகள்">
+            <button type="button" class="travel-tab active" role="tab" aria-selected="true" data-travel-tab="car">🚗 கார் / டாக்ஸி</button>
+            <button type="button" class="travel-tab" role="tab" aria-selected="false" data-travel-tab="train">🚂 ரயில்</button>
+            <button type="button" class="travel-tab" role="tab" aria-selected="false" data-travel-tab="bus">🚌 பேருந்து</button>
+          </div>
+
+          <div class="travel-pane active" role="tabpanel" data-travel-pane="car">
+            <div class="travel-info-box">
+              <span class="travel-tag-badge">1. கார் அல்லது டாக்ஸி (எளிதான வழி)</span>
+              <p><strong>பாதை:</strong> ஓசூர் → கிருஷ்ணகிரி → தர்மபுரி வழியாக <strong>NH 844</strong> மற்றும் <strong>NH 44</strong> நெடுஞ்சாலையில் சேலம் செல்லவும்.</p>
+              <p><strong>பயண நேரம்:</strong> ~4 மணி 35–45 நிமிடங்கள் (~196–204 கி.மீ; சுங்கச்சாவடி ~₹960).</p>
+              <p><strong>வரவேற்பு:</strong> Rohini Mahal (3/265, கார்த்திக் நகர், அரியானூர், தமிழ்நாடு 636308)</p>
+              <p><strong>முகூர்த்தம்:</strong> Sendraya Perumal Temple (H26M+HH2, ராக்கிப்பட்டி, தமிழ்நாடு 637504)</p>
+            </div>
+          </div>
+
+          <div class="travel-pane" role="tabpanel" data-travel-pane="train">
+            <div class="travel-info-box">
+              <span class="travel-tag-badge">2. ரயில் மூலம் (பெங்களூரு → சேலம் சந்திப்பு SA)</span>
+                <p class="travel-group-title">பகல் நேர ரயில்கள்</p>
+                <div class="train-list">
+                  <div class="train-item">
+                    <div class="train-name"><span class="train-no">26651</span>Ernakulam Vande Bharat</div>
+                    <div class="train-time">புறப்பாடு KSR Bengaluru (SBC) 05:10 AM → வருகை சேலம் 08:02 AM</div>
+                    <span class="train-note">புதன் தவிர தினமும்</span>
+                  </div>
+                  <div class="train-item">
+                    <div class="train-name"><span class="train-no">16377</span>Ernakulam Express</div>
+                    <div class="train-time">புறப்பாடு KSR Bengaluru (SBC) 06:10 AM → வருகை சேலம் 10:02 AM</div>
+                  </div>
+                  <div class="train-item">
+                    <div class="train-name"><span class="train-no">20672</span>Madurai Vande Bharat</div>
+                    <div class="train-time">புறப்பாடு Bengaluru Cantt. (BNC) 01:30 PM → வருகை சேலம் 04:32 PM</div>
+                    <span class="train-note">செவ்வாய் தவிர தினமும்</span>
+                  </div>
+                  <div class="train-item">
+                    <div class="train-name"><span class="train-no">22665</span>SBC–CBE Uday Express</div>
+                    <div class="train-time">புறப்பாடு KSR Bengaluru (SBC) 02:15 PM → வருகை சேலம் 06:02 PM</div>
+                  </div>
+                  <div class="train-item">
+                    <div class="train-name"><span class="train-no">20641</span>Coimbatore Vande Bharat</div>
+                    <div class="train-time">புறப்பாடு Bengaluru Cantt. (BNC) 02:20 PM → வருகை சேலம் 05:52 PM</div>
+                    <span class="train-note">வியாழன் தவிர தினமும்</span>
+                  </div>
+                </div>
+
+                <p class="travel-group-title">இரவு நேர ரயில்கள்</p>
+                <div class="train-list">
+                  <div class="train-item">
+                    <div class="train-name"><span class="train-no">16527</span>Yesvantpur–Kannur Express</div>
+                    <div class="train-time">புறப்பாடு Yesvantpur (YPR) 08:00 PM → வருகை சேலம் 12:32 AM (+1 நாள்)</div>
+                  </div>
+                  <div class="train-item">
+                    <div class="train-name"><span class="train-no">16526</span>Kanyakumari Express</div>
+                    <div class="train-time">புறப்பாடு KSR Bengaluru (SBC) 08:10 PM → வருகை சேலம் 12:22 AM (+1 நாள்)</div>
+                  </div>
+                  <div class="train-item">
+                    <div class="train-name"><span class="train-no">16236</span>Tuticorin Express</div>
+                    <div class="train-time">புறப்பாடு KSR Bengaluru (SBC) 09:15 PM → வருகை சேலம் 02:07 AM (+1 நாள்)</div>
+                  </div>
+                  <div class="train-item">
+                    <div class="train-name"><span class="train-no">11013</span>LTT–Coimbatore Express</div>
+                    <div class="train-time">புறப்பாடு KSR Bengaluru (SBC) 09:50 PM → வருகை சேலம் 03:25 AM (+1 நாள்)</div>
+                  </div>
+                </div>              <div class="travel-lastmile">
+                <strong>சேலம் சந்திப்பிலிருந்து (SA):</strong> ஆட்டோ அல்லது கால் டாக்ஸி மூலம் <strong>Rohini Mahal (அரியானூர்)</strong> அல்லது <strong>Sendraya Perumal Temple (ராக்கிப்பட்டி)</strong> நேரடியாகச் செல்லலாம்.
+              </div>
+            </div>
+          </div>
+
+          <div class="travel-pane" role="tabpanel" data-travel-pane="bus">
+            <div class="travel-info-box">
+              <span class="travel-tag-badge">3. பேருந்து மூலம் (பெங்களூரு → சேலம்)</span>
+              <p>பெங்களூரிலிருந்து <strong>KSRTC, TNSTC அல்லது தனியார் பேருந்து</strong> மூலம் சேலம் செல்லவும் (~4 முதல் 5.5 மணி நேரம்).</p>
+              <p><strong>வரவேற்புக்கு (Rohini Mahal):</strong> பேருந்து <strong>அரியானூரில்</strong> நின்றால் இறங்கவும். இல்லையெனில் <strong>சேலம் புதிய பேருந்து நிலையத்தில்</strong> இறங்கி அரியானூருக்கு ஆட்டோ, கார் அல்லது நகரப் பேருந்தில் செல்லவும்.</p>
+              <p><strong>முகூர்த்தத்திற்கு (Sendraya Perumal Temple):</strong> <strong>சேலம் புதிய பேருந்து நிலையத்தில்</strong> இறங்கி ஆட்டோ அல்லது கார் மூலம் <strong>ராக்கிப்பட்டி</strong> செல்லவும்.</p>
+            </div>
+          </div>
+
+          <p class="travel-disclaimer">பிப்ரவரி 10, 2027-க்கு முன் IRCTC / முன்பதிவு செயலிகளில் நேரடி ரயில் மற்றும் பேருந்து நேரங்களைச் சரிபார்க்கவும்.</p>
+        </div>
       </div>
     </section>
 
@@ -557,7 +653,7 @@
       <div class="footer-ornament" aria-hidden="true">❧</div>
 
       <div class="footer-logo-wrapper" aria-label="சுபாஷ் &amp; மனிஷா">
-        <img src="../assets/images/Subash & Manisha Golden Wedding Logo.png" alt="சுபாஷ் & மனிஷா" class="footer-wedding-logo" />
+        <img src="../assets/images/Subash & Manisha Golden Wedding Logo.png" alt="சுபாஷ் & மனிஷா" class="footer-wedding-logo" loading="lazy" decoding="async" />
       </div>
 
       <h2 class="footer-title">எங்கள் கொண்டாட்டத்தில் இணையுங்கள்</h2>
