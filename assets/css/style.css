@@ -102,7 +102,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   width: 100%;
   max-width: var(--container-max);
   margin: 0 auto;
-  overflow: hidden;
+  overflow-x: clip;
 }
 
 /* Widescreen: card effect with shadow */
@@ -1239,6 +1239,266 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   60% { transform: scale(1); }
 }
 
+/* ── 10b. GEOGRAPHICAL JOURNEY SECTION ───────────────────── */
+.journey-section {
+  position: relative;
+  z-index: 1;
+  padding: 0;
+}
+
+.journey-scroll-track {
+  position: relative;
+  height: 270vh;
+  min-height: 1900px;
+}
+
+.journey-sticky-stage {
+  position: -webkit-sticky;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100dvh;
+  max-height: 920px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  padding: max(56px, calc(env(safe-area-inset-top, 0px) + 46px)) 16px max(16px, env(safe-area-inset-bottom, 12px));
+  box-sizing: border-box;
+}
+
+.journey-header {
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.journey-eyebrow {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--burgundy);
+  background: rgba(212, 175, 55, 0.16);
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  border-radius: var(--radius-pill);
+  padding: 3px 12px;
+  margin-bottom: 6px;
+}
+
+.journey-title {
+  font-family: var(--font-display);
+  font-size: clamp(18px, 4.8vw, 23px);
+  font-weight: 700;
+  color: var(--charcoal);
+  letter-spacing: 1px;
+  line-height: 1.2;
+}
+
+/* Progress Steps Bar */
+.journey-steps-wrap {
+  max-width: 260px;
+  margin: 8px auto 0;
+}
+
+.journey-steps-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+
+.journey-step-dot {
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text-muted);
+  letter-spacing: 0.5px;
+  transition: color 0.3s ease;
+}
+
+.journey-step-dot.active {
+  color: var(--burgundy);
+  font-weight: 700;
+}
+
+.journey-progress-rail {
+  width: 100%;
+  height: 3px;
+  background: rgba(212, 175, 55, 0.25);
+  border-radius: 3px;
+  overflow: hidden;
+  position: relative;
+}
+
+.journey-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--gold-dark), var(--gold), var(--burgundy));
+  border-radius: 2px;
+  will-change: width;
+}
+
+/* Vintage Cartographic Map Card */
+.journey-map-card {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 240px;
+  border-radius: 18px;
+  border: 1.5px solid rgba(212, 175, 55, 0.6);
+  outline: 1px solid rgba(212, 175, 55, 0.22);
+  outline-offset: -6px;
+  background:
+    radial-gradient(ellipse at 50% 35%, rgba(92, 28, 56, 0.92) 0%, rgba(44, 12, 28, 0.97) 68%, #1C0712 100%);
+  box-shadow:
+    0 12px 36px rgba(28, 7, 18, 0.35),
+    inset 0 0 40px rgba(212, 175, 55, 0.12);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.journey-map-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  user-select: none;
+}
+
+.journey-camera {
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+.journey-map-scroll-hint {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(24, 6, 15, 0.78);
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  color: var(--gold-pale);
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  pointer-events: none;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.journey-map-scroll-hint.hidden {
+  opacity: 0;
+  transform: translateX(-50%) translateY(6px);
+}
+
+/* Pulse rings on SVG city markers */
+@keyframes mapMarkerPulse {
+  0%, 100% { transform: scale(1); opacity: 0.75; }
+  50% { transform: scale(1.7); opacity: 0.15; }
+}
+
+.city-pulse-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mapMarkerPulse 2.4s ease-in-out infinite;
+}
+
+/* Bottom Stage Story Caption Card */
+.journey-caption-card {
+  position: relative;
+  flex-shrink: 0;
+  min-height: 92px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(46, 14, 30, 0.96) 0%, rgba(28, 7, 18, 0.98) 100%);
+  border: 1px solid rgba(212, 175, 55, 0.52);
+  padding: 12px 16px;
+  text-align: center;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25);
+  display: grid;
+  align-items: center;
+}
+
+.journey-stage-copy {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+  pointer-events: none;
+}
+
+.journey-stage-copy.active {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.journey-stage-kicker {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 4px;
+}
+
+.journey-stage-heading {
+  font-family: var(--font-display);
+  font-size: clamp(14.5px, 4vw, 17px);
+  font-weight: 700;
+  color: #FFFDF8;
+  line-height: 1.3;
+  margin-bottom: 3px;
+}
+
+.journey-stage-sub {
+  font-family: var(--font-serif);
+  font-size: clamp(12.5px, 3.3vw, 14px);
+  font-style: italic;
+  color: var(--gold-pale);
+  line-height: 1.35;
+}
+
+.journey-stage-date {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 3px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(212, 175, 55, 0.18);
+  border: 1px solid rgba(212, 175, 55, 0.55);
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--gold-light);
+  letter-spacing: 0.5px;
+}
+
+/* Reduced motion fallback: show full completed map cleanly without heavy scroll lock */
+@media (prefers-reduced-motion: reduce) {
+  .city-pulse-ring {
+    animation: none !important;
+  }
+  .journey-scroll-track {
+    height: auto;
+    min-height: 0;
+  }
+  .journey-sticky-stage {
+    position: relative;
+    height: auto;
+    padding-top: 24px;
+  }
+  .journey-map-card {
+    aspect-ratio: 9 / 11;
+  }
+}
 /* ── 11. SCHEDULE SECTION ────────────────────────────────── */
 .schedule-section {
   padding: 0 16px 32px;
@@ -2733,6 +2993,8 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 }
 
 /* Preserve clean Tamil & Devanagari matra/ligature spacing */
+:lang(ta) .journey-title,
+:lang(ta) .journey-stage-heading,
 :lang(ta) .section-title,
 :lang(ta) .family-name,
 :lang(ta) .family-badge-label,
@@ -2745,6 +3007,8 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 :lang(ta) .slide-title,
 :lang(ta) .footer-title,
 :lang(ta) .footer-warmly strong,
+:lang(hi) .journey-title,
+:lang(hi) .journey-stage-heading,
 :lang(hi) .section-title,
 :lang(hi) .family-name,
 :lang(hi) .family-badge-label,

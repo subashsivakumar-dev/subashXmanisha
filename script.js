@@ -60,6 +60,7 @@ const EnvelopeModule = (() => {
       ScrollAnimations.init();
       Countdown.init();
       ScrollDiscovery.showTrack();
+      JourneyMap.refresh();
     }, 900);
 
     // 4. Remove from DOM flow
@@ -606,6 +607,171 @@ const TravelGuide = (() => {
   return { init };
 })();
 /* ═══════════════════════════════════════════════════════════
+   7d. GEOGRAPHICAL JOURNEY MAP (DEOGHAR → SALEM)
+   ═══════════════════════════════════════════════════════════ */
+const JourneyMap = (() => {
+  const track      = $('#journeyTrack');
+  const sticky     = $('#journeySticky');
+  const camera     = $('#journeyCamera');
+  const routeGuide = $('#journeyRouteGuide');
+  const maskPath   = $('#journeyRouteMaskPath');
+  const traveler   = $('#journeyTraveler');
+  const florals    = $('#journeyFlorals');
+  const scrollHint = $('#journeyScrollHint');
+  const progFill   = $('#journeyProgressFill');
+  const stepDots   = $$('.journey-step-dot');
+  const stages     = $$('.journey-stage-copy');
+  const deogharPin = $('#pinDeogharGlow');
+  const salemPin   = $('#pinSalemGlow');
+
+  let totalLen = 0;
+  let lastStage = -1;
+  let rafPending = false;
+
+  // Coordinates inside viewBox 0 0 360 440
+  const DEOGHAR = { x: 220.9, y: 195.9 };
+  const SALEM   = { x: 131.2, y: 345.3 };
+  const CENTER  = { x: 180, y: 220 };
+
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function smoothstep(t) {
+    const c = clamp(t, 0, 1);
+    return c * c * (3 - 2 * c);
+  }
+
+  function setStage(idx) {
+    if (idx === lastStage) return;
+    lastStage = idx;
+    stages.forEach((el, i) => el.classList.toggle('active', i === idx));
+    stepDots.forEach((el, i) => el.classList.toggle('active', i <= idx));
+  }
+
+  function render(p) {
+    if (!camera || !routeGuide || !maskPath) return;
+
+    // 1. Update top progress bar & scroll hint
+    if (progFill) progFill.style.width = `${(p * 100).toFixed(1)}%`;
+    if (scrollHint) scrollHint.classList.toggle('hidden', p > 0.06);
+
+    // 2. Route reveal progress (0 -> 1 across p = 0.14 .. 0.80)
+    const routeRaw  = clamp((p - 0.14) / 0.66, 0, 1);
+    const routeProg = smoothstep(routeRaw);
+
+    if (totalLen > 0) {
+      maskPath.style.strokeDashoffset = (totalLen * (1 - routeProg)).toFixed(2);
+    }
+
+    // 3. Move golden traveller marker along the exact Bezier route
+    let pt = DEOGHAR;
+    if (totalLen > 0) {
+      pt = routeGuide.getPointAtLength(routeProg * totalLen);
+    }
+    if (traveler) {
+      traveler.setAttribute('transform', `translate(${pt.x.toFixed(2)}, ${pt.y.toFixed(2)})`);
+      const showTraveler = routeProg > 0.015 && routeProg < 0.985;
+      traveler.style.opacity = showTraveler ? '1' : '0';
+    }
+
+    // 4. Synchronized camera pan & zoom across 3 phases
+    let focusX = DEOGHAR.x;
+    let focusY = DEOGHAR.y;
+    let scale  = 1.62;
+
+    if (p <= 0.18) {
+      // Phase 1: Focus on Deoghar, Jharkhand
+      const t = smoothstep(p / 0.18);
+      focusX = lerp(DEOGHAR.x - 10, DEOGHAR.x - 14, t);
+      focusY = lerp(DEOGHAR.y + 4, DEOGHAR.y + 10, t);
+      scale  = lerp(1.68, 1.48, t);
+    } else if (p <= 0.78) {
+      // Phase 2: Pull slightly wider & pan smoothly south following the traveler
+      const t = (p - 0.18) / 0.60;
+      const zoomDip = Math.sin(t * Math.PI); // pulls out mid-journey so India route shines
+      focusX = lerp(pt.x, CENTER.x + 8, zoomDip * 0.45);
+      focusY = lerp(pt.y, CENTER.y + 35, zoomDip * 0.25);
+      scale  = lerp(1.48, 1.56, t) - (zoomDip * 0.30);
+    } else {
+      // Phase 3: Zoom smoothly into Salem, Tamil Nadu
+      const t = smoothstep((p - 0.78) / 0.22);
+      focusX = lerp(SALEM.x + 6, SALEM.x + 4, t);
+      focusY = lerp(SALEM.y - 12, SALEM.y - 8, t);
+      scale  = lerp(1.56, 1.84, t);
+    }
+
+    const tx = CENTER.x - focusX * scale;
+    const ty = CENTER.y - focusY * scale;
+    camera.setAttribute('transform', `translate(${tx.toFixed(2)}, ${ty.toFixed(2)}) scale(${scale.toFixed(3)})`);
+
+    // 5. Floating decorative florals & city highlights
+    if (florals) {
+      const floralVis = clamp(Math.sin(routeProg * Math.PI) * 1.15, 0, 0.95);
+      const driftY = (0.5 - routeProg) * 16;
+      florals.style.opacity = floralVis.toFixed(2);
+      florals.setAttribute('transform', `translate(0, ${driftY.toFixed(2)})`);
+    }
+
+    if (deogharPin) {
+      deogharPin.style.opacity = p < 0.30 ? '1' : '0.45';
+    }
+    if (salemPin) {
+      salemPin.style.opacity = p > 0.72 ? '1' : '0.35';
+    }
+
+    // 6. Stage story caption cross-fade
+    if (p < 0.22) {
+      setStage(0);
+    } else if (p < 0.78) {
+      setStage(1);
+    } else {
+      setStage(2);
+    }
+  }
+
+  function updateFromScroll() {
+    if (!track || !sticky) return;
+    const rect    = track.getBoundingClientRect();
+    const stickyH = sticky.offsetHeight || window.innerHeight || 700;
+    const travel  = Math.max(1, track.offsetHeight - stickyH);
+    const p       = clamp(-rect.top / travel, 0, 1);
+    render(p);
+  }
+
+  function scheduleUpdate() {
+    if (rafPending) return;
+    rafPending = true;
+    requestAnimationFrame(() => {
+      rafPending = false;
+      updateFromScroll();
+    });
+  }
+
+  function init() {
+    if (!track || !camera || !routeGuide || !maskPath) return;
+
+    totalLen = routeGuide.getTotalLength();
+    maskPath.style.strokeDasharray  = `${totalLen} ${totalLen}`;
+    maskPath.style.strokeDashoffset = `${totalLen}`;
+
+    const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) {
+      // Show completed journey map cleanly without scroll lock
+      maskPath.style.strokeDashoffset = '0';
+      camera.setAttribute('transform', 'translate(0, 0) scale(1)');
+      if (progFill) progFill.style.width = '100%';
+      if (scrollHint) scrollHint.classList.add('hidden');
+      if (traveler) traveler.style.opacity = '0';
+      setStage(2);
+      return;
+    }
+
+    window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('resize', scheduleUpdate, { passive: true });
+    updateFromScroll();
+  }
+
+  return { init, refresh: updateFromScroll };
+})();
+/* ═══════════════════════════════════════════════════════════
    8. APPLY REVEAL CLASSES TO SECTIONS
    ═══════════════════════════════════════════════════════════ */
 function applyRevealClasses() {
@@ -651,6 +817,7 @@ document.addEventListener('DOMContentLoaded', () => {
   StoryCarousel.init();
   ScrollDiscovery.init();
   TravelGuide.init();
+  JourneyMap.init();
 
   // Envelope opens everything else
   EnvelopeModule.init();
@@ -665,6 +832,7 @@ document.addEventListener('DOMContentLoaded', () => {
       ScrollAnimations.init();
       Countdown.init();
       ScrollDiscovery.showTrack();
+      JourneyMap.refresh();
     }
   }, 5100);
 });
