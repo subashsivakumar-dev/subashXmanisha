@@ -385,12 +385,24 @@ const StoryCarousel = (() => {
     } else {
       goTo(current); // snap back
     }
+    setTimeout(() => { dragDeltaX = 0; }, 50);
   }
 
-  // Auto-advance every 5s
+  // Auto-advance every 9s (paused when hovering or reading comic lightbox)
   let autoTimer;
+  let paused = false;
   function startAuto() {
-    autoTimer = setInterval(next, 5000);
+    if (paused) return;
+    clearInterval(autoTimer);
+    autoTimer = setInterval(next, 9000);
+  }
+  function pauseAuto() {
+    paused = true;
+    clearInterval(autoTimer);
+  }
+  function resumeAuto() {
+    paused = false;
+    startAuto();
   }
   function resetAuto() {
     clearInterval(autoTimer);
@@ -408,11 +420,13 @@ const StoryCarousel = (() => {
       dot.addEventListener('click', () => { goTo(i); resetAuto(); });
     });
 
-    // Touch swipe on the wrapper
+    // Touch swipe on the wrapper + pause while reading on hover
     if (wrapper) {
       wrapper.addEventListener('touchstart', onTouchStart, { passive: true });
       wrapper.addEventListener('touchmove',  onTouchMove,  { passive: true });
       wrapper.addEventListener('touchend',   onTouchEnd,   { passive: true });
+      wrapper.addEventListener('mouseenter', () => clearInterval(autoTimer));
+      wrapper.addEventListener('mouseleave', () => startAuto());
     }
 
     // Keyboard navigation
@@ -423,6 +437,73 @@ const StoryCarousel = (() => {
 
     goTo(0, false);
     startAuto();
+  }
+
+  return { init, pauseAuto, resumeAuto, isDraggingMoved: () => Math.abs(dragDeltaX) > 10 };
+})();
+
+/* ═══════════════════════════════════════════════════════════
+   5b. COMIC LIGHTBOX READER (TAP TO ZOOM)
+   ═══════════════════════════════════════════════════════════ */
+const ComicLightbox = (() => {
+  let modal, modalImg, closeBtn;
+
+  function ensureModal() {
+    if (modal) return;
+    modal = document.createElement('div');
+    modal.id = 'comicLightbox';
+    modal.className = 'comic-lightbox';
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', 'Comic chapter reader');
+    modal.innerHTML = `
+      <button type="button" class="comic-lightbox-close" aria-label="Close comic reader">✕</button>
+      <div class="comic-lightbox-scroll">
+        <img class="comic-lightbox-img" src="" alt="" />
+      </div>
+    `;
+    document.body.appendChild(modal);
+    modalImg = modal.querySelector('.comic-lightbox-img');
+    closeBtn = modal.querySelector('.comic-lightbox-close');
+
+    closeBtn.addEventListener('click', close);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal || e.target.classList.contains('comic-lightbox-scroll')) {
+        close();
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal.classList.contains('open')) {
+        close();
+      }
+    });
+  }
+
+  function open(src, alt) {
+    ensureModal();
+    modalImg.src = src;
+    modalImg.alt = alt || 'Story comic';
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    StoryCarousel.pauseAuto && StoryCarousel.pauseAuto();
+  }
+
+  function close() {
+    if (!modal) return;
+    modal.classList.remove('open');
+    document.body.style.overflow = '';
+    StoryCarousel.resumeAuto && StoryCarousel.resumeAuto();
+  }
+
+  function init() {
+    $$('.slide-comic-container').forEach(box => {
+      box.addEventListener('click', () => {
+        if (StoryCarousel.isDraggingMoved && StoryCarousel.isDraggingMoved()) return;
+        const img = box.querySelector('.story-comic-img');
+        if (!img || img.style.display === 'none' || !img.complete || img.naturalWidth === 0) return;
+        open(img.src, img.alt);
+      });
+    });
   }
 
   return { init };
@@ -815,6 +896,7 @@ document.addEventListener('DOMContentLoaded', () => {
   ScrollTop.init();
   PetalsReveal.init();
   StoryCarousel.init();
+  ComicLightbox.init();
   ScrollDiscovery.init();
   TravelGuide.init();
   JourneyMap.init();
