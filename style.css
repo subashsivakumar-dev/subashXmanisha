@@ -1248,8 +1248,8 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 
 .journey-scroll-track {
   position: relative;
-  height: 270vh;
-  min-height: 1900px;
+  height: 310vh;
+  min-height: 2150px;
 }
 
 .journey-sticky-stage {
@@ -1341,31 +1341,61 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   will-change: width;
 }
 
-/* Vintage Cartographic Map Card */
+/* Vintage Atmospheric India Map Card */
 .journey-map-card {
   position: relative;
   flex: 1 1 auto;
-  min-height: 240px;
+  min-height: 260px;
   border-radius: 18px;
-  border: 1.5px solid rgba(212, 175, 55, 0.6);
-  outline: 1px solid rgba(212, 175, 55, 0.22);
+  border: 1.5px solid rgba(230, 172, 62, 0.62);
+  outline: 1px solid rgba(230, 172, 62, 0.22);
   outline-offset: -6px;
   background:
-    radial-gradient(ellipse at 50% 35%, rgba(92, 28, 56, 0.92) 0%, rgba(44, 12, 28, 0.97) 68%, #1C0712 100%);
+    radial-gradient(ellipse 90% 70% at 50% 95%, rgba(217, 118, 52, 0.28) 0%, rgba(110, 40, 70, 0.24) 40%, transparent 72%),
+    radial-gradient(circle at 50% 42%, #2b1340 0%, #190a29 54%, #0f0518 100%);
   box-shadow:
-    0 12px 36px rgba(28, 7, 18, 0.35),
-    inset 0 0 40px rgba(212, 175, 55, 0.12);
+    0 14px 40px rgba(15, 5, 24, 0.42),
+    inset 0 0 48px rgba(230, 172, 62, 0.14);
   overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
+.journey-map-stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1.2px 1.2px at 14% 16%, rgba(250, 232, 178, 0.55), transparent),
+    radial-gradient(1px 1px at 32% 11%, rgba(250, 214, 120, 0.45), transparent),
+    radial-gradient(1.4px 1.4px at 74% 15%, rgba(250, 214, 120, 0.55), transparent),
+    radial-gradient(1px 1px at 86% 29%, rgba(247, 235, 212, 0.45), transparent),
+    radial-gradient(1.2px 1.2px at 12% 72%, rgba(250, 214, 120, 0.35), transparent),
+    radial-gradient(1px 1px at 88% 82%, rgba(255, 240, 200, 0.42), transparent);
+  opacity: 0.78;
+}
+
+.journey-sun-halo {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  width: 78%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(250, 212, 114, 0.2) 0%, rgba(224, 134, 52, 0.08) 44%, transparent 72%);
+  pointer-events: none;
+}
+
 .journey-map-svg {
+  position: relative;
+  z-index: 2;
   width: 100%;
   height: 100%;
   display: block;
   user-select: none;
+  overflow: visible;
 }
 
 .journey-camera {
@@ -1373,23 +1403,162 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   will-change: transform;
 }
 
+/* Reference Map SVG Styles */
+.india-shadow {
+  fill: rgba(6, 2, 12, 0.65);
+}
+
+.india-base {
+  fill: url(#indiaLandGrad);
+  stroke: rgba(250, 222, 140, 0.74);
+  stroke-width: 1.85;
+  stroke-linejoin: round;
+}
+
+.state-border {
+  fill: rgba(48, 22, 68, 0.14);
+  stroke: rgba(247, 222, 162, 0.2);
+  stroke-width: 0.85;
+  stroke-linejoin: round;
+}
+
+.state-home-tn {
+  fill: url(#stateGoldGlow);
+  stroke: rgba(250, 216, 118, 0.62);
+  stroke-width: 1.3;
+}
+
+.state-home-jh {
+  fill: url(#stateGoldGlow);
+  stroke: rgba(250, 216, 118, 0.62);
+  stroke-width: 1.3;
+}
+
+.route-ghost {
+  fill: none;
+  stroke: rgba(247, 224, 164, 0.26);
+  stroke-width: 2.5;
+  stroke-dasharray: 5 7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.route-active {
+  fill: none;
+  stroke: url(#routeGoldGrad);
+  stroke-width: 3.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ocean-label {
+  font-family: var(--font-serif);
+  font-style: italic;
+  fill: rgba(247, 224, 174, 0.34);
+  letter-spacing: 0.2em;
+  font-size: 20px;
+  text-anchor: middle;
+}
+
+.ref-city-dot {
+  fill: rgba(247, 235, 212, 0.42);
+}
+
+.ref-city-label {
+  font-family: var(--font-serif);
+  fill: rgba(247, 235, 212, 0.48);
+  font-size: 13px;
+  letter-spacing: 0.05em;
+}
+
+.city-marker-label {
+  font-family: var(--font-display);
+  fill: #fae08c;
+  letter-spacing: 0.12em;
+  font-weight: 700;
+  paint-order: stroke;
+  stroke: rgba(18, 8, 28, 0.94);
+  stroke-width: 5px;
+  stroke-linejoin: round;
+}
+
+.city-marker-sub {
+  font-family: var(--font-serif);
+  font-style: italic;
+  fill: rgba(247, 235, 212, 0.86);
+  font-size: 15.5px;
+  letter-spacing: 0.04em;
+  paint-order: stroke;
+  stroke: rgba(18, 8, 28, 0.92);
+  stroke-width: 3.5px;
+}
+
+@keyframes mapPulseRing {
+  0%   { r: 5; opacity: 0.92; stroke-width: 2.2; }
+  100% { r: 28; opacity: 0; stroke-width: 0.7; }
+}
+
+.pulse-ring {
+  fill: none;
+  stroke: #fae08c;
+  animation: mapPulseRing 2.6s ease-out infinite;
+}
+
+.pulse-ring.delay {
+  animation-delay: 1.3s;
+}
+
+/* Top-Right Live Distance & Highway Odometer Chip inside Map Card */
+.journey-odometer {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 5;
+  padding: 5px 11px;
+  border-radius: 10px;
+  background: rgba(18, 8, 28, 0.78);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(230, 172, 62, 0.45);
+  text-align: right;
+  pointer-events: none;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+
+.journey-odometer-km {
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #fae08c;
+  line-height: 1.15;
+}
+
+.journey-odometer-region {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 11px;
+  color: rgba(247, 235, 212, 0.84);
+  line-height: 1.2;
+}
+
 .journey-map-scroll-hint {
   position: absolute;
   bottom: 10px;
   left: 50%;
   transform: translateX(-50%);
-  z-index: 4;
+  z-index: 5;
   padding: 4px 12px;
   border-radius: var(--radius-pill);
-  background: rgba(24, 6, 15, 0.78);
-  border: 1px solid rgba(212, 175, 55, 0.45);
-  color: var(--gold-pale);
+  background: rgba(18, 8, 28, 0.82);
+  border: 1px solid rgba(230, 172, 62, 0.48);
+  color: #fae08c;
   font-family: var(--font-body);
   font-size: 10px;
   font-weight: 600;
   letter-spacing: 0.8px;
   text-transform: uppercase;
   pointer-events: none;
+  white-space: nowrap;
   transition: opacity 0.35s ease, transform 0.35s ease;
 }
 
@@ -1398,29 +1567,17 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   transform: translateX(-50%) translateY(6px);
 }
 
-/* Pulse rings on SVG city markers */
-@keyframes mapMarkerPulse {
-  0%, 100% { transform: scale(1); opacity: 0.75; }
-  50% { transform: scale(1.7); opacity: 0.15; }
-}
-
-.city-pulse-ring {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: mapMarkerPulse 2.4s ease-in-out infinite;
-}
-
 /* Bottom Stage Story Caption Card */
 .journey-caption-card {
   position: relative;
   flex-shrink: 0;
   min-height: 92px;
   border-radius: 14px;
-  background: linear-gradient(135deg, rgba(46, 14, 30, 0.96) 0%, rgba(28, 7, 18, 0.98) 100%);
-  border: 1px solid rgba(212, 175, 55, 0.52);
+  background: linear-gradient(135deg, rgba(46, 14, 48, 0.96) 0%, rgba(22, 8, 32, 0.98) 100%);
+  border: 1px solid rgba(230, 172, 62, 0.54);
   padding: 12px 16px;
   text-align: center;
-  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
   display: grid;
   align-items: center;
 }
@@ -1446,7 +1603,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   font-weight: 700;
   letter-spacing: 1.5px;
   text-transform: uppercase;
-  color: var(--gold);
+  color: #fae08c;
   margin-bottom: 4px;
 }
 
@@ -1472,18 +1629,18 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   margin-top: 6px;
   padding: 3px 12px;
   border-radius: var(--radius-pill);
-  background: rgba(212, 175, 55, 0.18);
-  border: 1px solid rgba(212, 175, 55, 0.55);
+  background: rgba(230, 172, 62, 0.18);
+  border: 1px solid rgba(250, 224, 140, 0.55);
   font-family: var(--font-body);
   font-size: 11px;
   font-weight: 600;
-  color: var(--gold-light);
+  color: #fae08c;
   letter-spacing: 0.5px;
 }
 
-/* Reduced motion fallback: show full completed map cleanly without heavy scroll lock */
+/* Reduced motion fallback: show full completed map cleanly without scroll lock */
 @media (prefers-reduced-motion: reduce) {
-  .city-pulse-ring {
+  .pulse-ring {
     animation: none !important;
   }
   .journey-scroll-track {
@@ -1496,7 +1653,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
     padding-top: 24px;
   }
   .journey-map-card {
-    aspect-ratio: 9 / 11;
+    aspect-ratio: 9 / 10;
   }
 }
 /* ── 11. SCHEDULE SECTION ────────────────────────────────── */
@@ -2508,20 +2665,38 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 
 .carousel-wrapper {
   position: relative;
-  overflow: hidden;
-  touch-action: pan-y;
 }
 
 .carousel-track {
   display: flex;
-  transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
-  will-change: transform;
+  align-items: flex-start;
+  gap: 14px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding: 4px 20px 8px;
+  touch-action: pan-x pan-y;
+  cursor: grab;
+  user-select: none;
+}
+
+.carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
+.carousel-track.is-dragging {
+  cursor: grabbing;
+  scroll-behavior: auto;
+  scroll-snap-type: none;
 }
 
 .story-slide {
-  min-width: 100%;
-  padding: 0 16px;
-  flex-shrink: 0;
+  flex: 0 0 84%;
+  min-width: 0;
+  scroll-snap-align: center;
+  padding: 0;
 }
 
 .slide-image-container {
@@ -2543,6 +2718,41 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   cursor: zoom-in;
 }
 
+.slide-image-container.slide-photo-container {
+  aspect-ratio: 3 / 2;
+  max-width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  background: #FAF6EE;
+  cursor: zoom-in;
+}
+
+.slide-image-container.slide-photo-portrait {
+  aspect-ratio: 3 / 4;
+  max-width: 280px;
+}
+
+.slide-image-container.slide-photo-square {
+  aspect-ratio: 1 / 1;
+  max-width: 340px;
+}
+
+.story-photo-hills {
+  object-position: center 65%;
+}
+
+.story-photo-tradition {
+  object-position: center 25%;
+}
+
+.story-photo-engagement {
+  object-position: center 32%;
+}
+
+.story-photo-bike {
+  object-position: center 28%;
+}
+
 .story-comic-img {
   width: 100%;
   height: 100%;
@@ -2551,7 +2761,8 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   transition: transform 0.35s ease;
 }
 
-.slide-comic-container:hover .story-comic-img {
+.slide-comic-container:hover .story-comic-img,
+.slide-photo-container:hover .story-comic-img {
   transform: scale(1.015);
 }
 
@@ -2631,8 +2842,10 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 
 .comic-lightbox-img {
   width: auto;
-  max-width: min(760px, 100%);
+  max-width: min(860px, 100%);
+  max-height: calc(100dvh - 88px);
   height: auto;
+  object-fit: contain;
   border-radius: 10px;
   border: 1px solid rgba(212, 175, 55, 0.45);
   box-shadow: 0 16px 48px rgba(0, 0, 0, 0.7);

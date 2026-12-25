@@ -317,26 +317,17 @@ const StoryCarousel = (() => {
   const slides   = $$('.story-slide');
   const dots     = $$('.dot', dotsEl);
 
-  let current    = 0;
-  let startX     = 0;
-  let startY     = 0;
-  let isDragging = false;
-  let dragDeltaX = 0;
+  let current      = 0;
+  let isMouseDown  = false;
+  let startMouseX  = 0;
+  let startScroll  = 0;
+  let dragMoved    = 0;
+  let scrollRaf    = null;
 
   const TOTAL = slides.length;
 
-  function goTo(index, animate = true) {
+  function setDots(index) {
     current = clamp(index, 0, TOTAL - 1);
-
-    if (!animate) {
-      track.style.transition = 'none';
-    } else {
-      track.style.transition = 'transform 0.45s cubic-bezier(0.4, 0, 0.2, 1)';
-    }
-
-    track.style.transform = `translateX(-${current * 100}%)`;
-
-    // Update dots
     dots.forEach((d, i) => {
       const isActive = i === current;
       d.classList.toggle('active', isActive);
@@ -344,51 +335,71 @@ const StoryCarousel = (() => {
     });
   }
 
+  function goTo(index, animate = true) {
+    const targetIdx = clamp(index, 0, TOTAL - 1);
+    setDots(targetIdx);
+    const slide = slides[targetIdx];
+    if (!track || !slide) return;
+
+    const targetLeft = targetIdx === 0
+      ? 0
+      : Math.max(0, slide.offsetLeft - (track.clientWidth - slide.offsetWidth) / 2);
+
+    track.scrollTo({
+      left: targetLeft,
+      behavior: animate ? 'smooth' : 'auto'
+    });
+  }
+
   function next() { goTo(current === TOTAL - 1 ? 0 : current + 1); }
   function prev() { goTo(current === 0 ? TOTAL - 1 : current - 1); }
 
-  // Touch / drag swipe
-  function onTouchStart(e) {
-    startX     = e.touches[0].clientX;
-    startY     = e.touches[0].clientY;
-    isDragging = true;
-    dragDeltaX = 0;
-    track.style.transition = 'none';
+  function syncActiveFromScroll() {
+    scrollRaf = null;
+    if (!track || track.clientWidth === 0) return;
+    const viewportCenter = track.scrollLeft + track.clientWidth / 2;
+    let closestIdx = current;
+    let minDist = Infinity;
+    slides.forEach((slide, i) => {
+      const center = slide.offsetLeft + slide.offsetWidth / 2;
+      const dist = Math.abs(center - viewportCenter);
+      if (dist < minDist) {
+        minDist = dist;
+        closestIdx = i;
+      }
+    });
+    if (closestIdx !== current) setDots(closestIdx);
   }
 
-  function onTouchMove(e) {
-    if (!isDragging) return;
-    dragDeltaX = e.touches[0].clientX - startX;
-    const dragDeltaY = e.touches[0].clientY - startY;
-
-    // If mostly vertical, don't interfere with page scroll
-    if (Math.abs(dragDeltaY) > Math.abs(dragDeltaX) && Math.abs(dragDeltaX) < 10) {
-      isDragging = false;
-      return;
-    }
-
-    // Move track
-    const base = current * 100;
-    const offset = (dragDeltaX / (wrapper.offsetWidth || 375)) * 100;
-    track.style.transform = `translateX(calc(-${base}% + ${dragDeltaX}px))`;
+  function onMouseDown(e) {
+    if (e.button !== 0 || !track) return;
+    isMouseDown = true;
+    startMouseX = e.pageX;
+    startScroll = track.scrollLeft;
+    dragMoved   = 0;
+    track.classList.add('is-dragging');
+    clearInterval(autoTimer);
   }
 
-  function onTouchEnd() {
-    if (!isDragging) return;
-    isDragging = false;
-
-    const SWIPE_THRESHOLD = 50;
-    if (dragDeltaX < -SWIPE_THRESHOLD) {
-      next();
-    } else if (dragDeltaX > SWIPE_THRESHOLD) {
-      prev();
-    } else {
-      goTo(current); // snap back
-    }
-    setTimeout(() => { dragDeltaX = 0; }, 50);
+  function onMouseMove(e) {
+    if (!isMouseDown || !track) return;
+    const dx = e.pageX - startMouseX;
+    dragMoved = Math.max(dragMoved, Math.abs(dx));
+    if (dragMoved > 4) e.preventDefault();
+    track.scrollLeft = startScroll - dx;
   }
 
-  // Auto-advance every 9s (paused when hovering or reading comic lightbox)
+  function onMouseUp() {
+    if (!isMouseDown || !track) return;
+    isMouseDown = false;
+    track.classList.remove('is-dragging');
+    syncActiveFromScroll();
+    goTo(current, true);
+    resetAuto();
+    setTimeout(() => { dragMoved = 0; }, 80);
+  }
+
+  // Auto-advance every 9s (paused while hovering, swiping, or viewing lightbox)
   let autoTimer;
   let paused = false;
   function startAuto() {
@@ -415,31 +426,35 @@ const StoryCarousel = (() => {
     prevBtn && prevBtn.addEventListener('click', () => { prev(); resetAuto(); });
     nextBtn && nextBtn.addEventListener('click', () => { next(); resetAuto(); });
 
-    // Dot navigation
     dots.forEach((dot, i) => {
       dot.addEventListener('click', () => { goTo(i); resetAuto(); });
     });
 
-    // Touch swipe on the wrapper + pause while reading on hover
+    track.addEventListener('scroll', () => {
+      if (!scrollRaf) scrollRaf = requestAnimationFrame(syncActiveFromScroll);
+    }, { passive: true });
+
+    track.addEventListener('touchstart', () => { clearInterval(autoTimer); }, { passive: true });
+    track.addEventListener('touchend', () => { resetAuto(); }, { passive: true });
+
+    track.addEventListener('mousedown', onMouseDown);
+    window.addEventListener('mousemove', onMouseMove);
+    window.addEventListener('mouseup', onMouseUp);
+
     if (wrapper) {
-      wrapper.addEventListener('touchstart', onTouchStart, { passive: true });
-      wrapper.addEventListener('touchmove',  onTouchMove,  { passive: true });
-      wrapper.addEventListener('touchend',   onTouchEnd,   { passive: true });
       wrapper.addEventListener('mouseenter', () => clearInterval(autoTimer));
       wrapper.addEventListener('mouseleave', () => startAuto());
+      wrapper.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft')  { prev(); resetAuto(); }
+        if (e.key === 'ArrowRight') { next(); resetAuto(); }
+      });
     }
-
-    // Keyboard navigation
-    wrapper && wrapper.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowLeft')  { prev(); resetAuto(); }
-      if (e.key === 'ArrowRight') { next(); resetAuto(); }
-    });
 
     goTo(0, false);
     startAuto();
   }
 
-  return { init, pauseAuto, resumeAuto, isDraggingMoved: () => Math.abs(dragDeltaX) > 10 };
+  return { init, pauseAuto, resumeAuto, isDraggingMoved: () => dragMoved > 8 };
 })();
 
 /* ═══════════════════════════════════════════════════════════
@@ -455,9 +470,9 @@ const ComicLightbox = (() => {
     modal.className = 'comic-lightbox';
     modal.setAttribute('role', 'dialog');
     modal.setAttribute('aria-modal', 'true');
-    modal.setAttribute('aria-label', 'Comic chapter reader');
+    modal.setAttribute('aria-label', 'Story photo viewer');
     modal.innerHTML = `
-      <button type="button" class="comic-lightbox-close" aria-label="Close comic reader">✕</button>
+      <button type="button" class="comic-lightbox-close" aria-label="Close photo viewer">✕</button>
       <div class="comic-lightbox-scroll">
         <img class="comic-lightbox-img" src="" alt="" />
       </div>
@@ -482,7 +497,7 @@ const ComicLightbox = (() => {
   function open(src, alt) {
     ensureModal();
     modalImg.src = src;
-    modalImg.alt = alt || 'Story comic';
+    modalImg.alt = alt || 'Our Story photo';
     modal.classList.add('open');
     document.body.style.overflow = 'hidden';
     StoryCarousel.pauseAuto && StoryCarousel.pauseAuto();
@@ -496,7 +511,7 @@ const ComicLightbox = (() => {
   }
 
   function init() {
-    $$('.slide-comic-container').forEach(box => {
+    $$('.slide-comic-container, .slide-photo-container').forEach(box => {
       box.addEventListener('click', () => {
         if (StoryCarousel.isDraggingMoved && StoryCarousel.isDraggingMoved()) return;
         const img = box.querySelector('.story-comic-img');
@@ -688,124 +703,202 @@ const TravelGuide = (() => {
   return { init };
 })();
 /* ═══════════════════════════════════════════════════════════
-   7d. GEOGRAPHICAL JOURNEY MAP (DEOGHAR → SALEM)
+   7d. GEOGRAPHICAL JOURNEY MAP (SALEM → DEOGHAR BY V-STROM)
    ═══════════════════════════════════════════════════════════ */
 const JourneyMap = (() => {
-  const track      = $('#journeyTrack');
-  const sticky     = $('#journeySticky');
-  const camera     = $('#journeyCamera');
-  const routeGuide = $('#journeyRouteGuide');
-  const maskPath   = $('#journeyRouteMaskPath');
-  const traveler   = $('#journeyTraveler');
-  const florals    = $('#journeyFlorals');
-  const scrollHint = $('#journeyScrollHint');
-  const progFill   = $('#journeyProgressFill');
-  const stepDots   = $$('.journey-step-dot');
-  const stages     = $$('.journey-stage-copy');
-  const deogharPin = $('#pinDeogharGlow');
-  const salemPin   = $('#pinSalemGlow');
+  const track         = $('#journeyTrack');
+  const sticky        = $('#journeySticky');
+  const mapCamera     = $('#mapCamera');
+  const routeGhost    = $('#routeGhost');
+  const routeActive   = $('#routeActive');
+  const dreamArc      = $('#dreamArc');
+  const waypointLayer = $('#waypointDotsLayer');
+  const arrivalHalo   = $('#arrivalHalo');
+  const mapBikeGroup  = $('#mapBikeGroup');
+  const mapBikeOrient = $('#mapBikeOrient');
+  const spinRear      = $('#spinRear');
+  const spinFront     = $('#spinFront');
+  const markerSalem   = $('#markerSalem');
+  const markerDeoghar = $('#markerDeoghar');
+  const odometerKm    = $('#odometerKm');
+  const odometerReg   = $('#odometerRegion');
+  const scrollHint    = $('#journeyScrollHint');
+  const progFill      = $('#journeyProgressFill');
+  const stepDots      = $$('.journey-step-dot');
+  const stages        = $$('.journey-stage-copy');
 
-  let totalLen = 0;
-  let lastStage = -1;
+  const WAYPOINTS = [
+    { name: 'Salem',         state: 'Tamil Nadu',     x: 351.1, y: 942.4 },
+    { name: 'Dharmapuri',    state: 'Tamil Nadu',     x: 351.2, y: 927.1 },
+    { name: 'Krishnagiri',   state: 'Tamil Nadu',     x: 353.0, y: 914.0 },
+    { name: 'Vellore',       state: 'Tamil Nadu',     x: 382.5, y: 901.0 },
+    { name: 'Chittoor',      state: 'Andhra Pradesh', x: 381.4, y: 891.1 },
+    { name: 'Tirupati',      state: 'Andhra Pradesh', x: 391.6, y: 877.5 },
+    { name: 'Nellore',       state: 'Andhra Pradesh', x: 409.8, y: 850.6 },
+    { name: 'Ongole',        state: 'Andhra Pradesh', x: 411.9, y: 815.4 },
+    { name: 'Vijayawada',    state: 'Andhra Pradesh', x: 431.0, y: 782.0 },
+    { name: 'Rajahmundry',   state: 'Andhra Pradesh', x: 468.1, y: 765.5 },
+    { name: 'Visakhapatnam', state: 'Andhra Pradesh', x: 513.4, y: 742.4 },
+    { name: 'Srikakulam',    state: 'Andhra Pradesh', x: 535.1, y: 721.9 },
+    { name: 'Berhampur',     state: 'Odisha',         x: 563.9, y: 687.4 },
+    { name: 'Bhubaneswar',   state: 'Odisha',         x: 596.9, y: 654.0 },
+    { name: 'Cuttack',       state: 'Odisha',         x: 598.8, y: 648.3 },
+    { name: 'Balasore',      state: 'Odisha',         x: 631.8, y: 612.9 },
+    { name: 'Kharagpur',     state: 'West Bengal',    x: 642.1, y: 583.4 },
+    { name: 'Durgapur',      state: 'West Bengal',    x: 644.6, y: 542.5 },
+    { name: 'Asansol',       state: 'West Bengal',    x: 633.5, y: 536.7 },
+    { name: 'Jamtara',       state: 'Jharkhand',      x: 628.3, y: 527.1 },
+    { name: 'Deoghar',       state: 'Jharkhand',      x: 625.0, y: 508.6 }
+  ];
+  const TOTAL_KM = 2085;
+  const featuredStops = ['Tirupati', 'Vijayawada', 'Visakhapatnam', 'Bhubaneswar', 'Kharagpur', 'Asansol'];
+
+  let totalLen   = 0;
+  let lastStage  = -1;
   let rafPending = false;
+  let stopNodes  = [];
 
-  // Coordinates inside viewBox 0 0 360 440
-  const DEOGHAR = { x: 220.9, y: 195.9 };
-  const SALEM   = { x: 131.2, y: 345.3 };
-  const CENTER  = { x: 180, y: 220 };
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const invLerp = (a, b, v) => clamp((v - a) / (b - a), 0, 1);
+  const smooth = (t) => t * t * (3 - 2 * t);
+  const easeInOutCubic = (t) => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 
-  function lerp(a, b, t) { return a + (b - a) * t; }
-  function smoothstep(t) {
-    const c = clamp(t, 0, 1);
-    return c * c * (3 - 2 * c);
+  function buildSmoothPath(pts, tension = 0.22) {
+    if (!pts.length) return '';
+    let d = `M ${pts[0].x.toFixed(1)},${pts[0].y.toFixed(1)}`;
+    for (let i = 0; i < pts.length - 1; i++) {
+      const p0 = pts[Math.max(0, i - 1)];
+      const p1 = pts[i];
+      const p2 = pts[i + 1];
+      const p3 = pts[Math.min(pts.length - 1, i + 2)];
+      const cp1x = p1.x + (p2.x - p0.x) * tension;
+      const cp1y = p1.y + (p2.y - p0.y) * tension;
+      const cp2x = p2.x - (p3.x - p1.x) * tension;
+      const cp2y = p2.y - (p3.y - p1.y) * tension;
+      d += ` C ${cp1x.toFixed(1)},${cp1y.toFixed(1)} ${cp2x.toFixed(1)},${cp2y.toFixed(1)} ${p2.x.toFixed(1)},${p2.y.toFixed(1)}`;
+    }
+    return d;
+  }
+
+  function getRegionInfo(t) {
+    if (t < 0.12) return 'Tamil Nadu · NH 44';
+    if (t < 0.44) return 'Andhra Pradesh · NH 16';
+    if (t < 0.74) return 'Odisha · NH 16';
+    if (t < 0.91) return 'West Bengal · NH 19';
+    return 'Jharkhand · NH 114A';
   }
 
   function setStage(idx) {
     if (idx === lastStage) return;
     lastStage = idx;
     stages.forEach((el, i) => el.classList.toggle('active', i === idx));
-    stepDots.forEach((el, i) => el.classList.toggle('active', i <= idx));
+    const stepIdx = idx === 0 ? 0 : idx <= 2 ? 1 : 2;
+    stepDots.forEach((el, i) => el.classList.toggle('active', i <= stepIdx));
   }
 
   function render(p) {
-    if (!camera || !routeGuide || !maskPath) return;
+    if (!mapCamera || !routeActive || totalLen <= 0) return;
 
-    // 1. Update top progress bar & scroll hint
     if (progFill) progFill.style.width = `${(p * 100).toFixed(1)}%`;
     if (scrollHint) scrollHint.classList.toggle('hidden', p > 0.06);
 
-    // 2. Route reveal progress (0 -> 1 across p = 0.14 .. 0.80)
-    const routeRaw  = clamp((p - 0.14) / 0.66, 0, 1);
-    const routeProg = smoothstep(routeRaw);
+    const salem   = WAYPOINTS[0];
+    const deoghar = WAYPOINTS[WAYPOINTS.length - 1];
 
-    if (totalLen > 0) {
-      maskPath.style.strokeDashoffset = (totalLen * (1 - routeProg)).toFixed(2);
+    // 1. Motorcycle progress along NH44/NH16/NH114A (Salem -> Deoghar)
+    const travelRaw = invLerp(0.10, 0.80, p);
+    const travelT   = easeInOutCubic(travelRaw);
+    const dist      = travelT * totalLen;
+    routeActive.style.strokeDashoffset = (totalLen - dist).toFixed(2);
+
+    const pt       = routeActive.getPointAtLength(dist);
+    const aheadPt  = routeActive.getPointAtLength(Math.min(totalLen, dist + 6));
+    const behindPt = routeActive.getPointAtLength(Math.max(0, dist - 6));
+
+    // Upright motorcycle lean matching highway gradient
+    const angleDeg = Math.atan2(aheadPt.y - behindPt.y, aheadPt.x - behindPt.x) * (180 / Math.PI);
+    const settleFactor = 1 - smooth(invLerp(0.84, 1.0, travelRaw));
+    let tilt = clamp(angleDeg * 0.45, -24, 14) * (0.25 + 0.75 * settleFactor);
+    if (travelRaw < 0.02) tilt = 0;
+
+    const bikeScale = lerp(1.06, 0.88, smooth(invLerp(0.14, 0.34, p)));
+    if (mapBikeGroup) mapBikeGroup.setAttribute('transform', `translate(${pt.x.toFixed(1)}, ${pt.y.toFixed(1)})`);
+    if (mapBikeOrient) mapBikeOrient.setAttribute('transform', `rotate(${tilt.toFixed(2)}) scale(${bikeScale.toFixed(3)})`);
+
+    const wheelDeg = dist * 8.5;
+    if (spinRear) spinRear.setAttribute('transform', `translate(80,151) rotate(${wheelDeg.toFixed(1)})`);
+    if (spinFront) spinFront.setAttribute('transform', `translate(285,149) rotate(${(wheelDeg * 0.93).toFixed(1)})`);
+
+    // 2. Odometer & Region indicator
+    if (odometerKm) odometerKm.textContent = `${Math.round(travelT * TOTAL_KM).toLocaleString('en-IN')} km`;
+    if (odometerReg) {
+      odometerReg.textContent = p < 0.10 ? 'Salem, Tamil Nadu' : p > 0.81 ? 'Deoghar, Jharkhand' : getRegionInfo(travelT);
     }
 
-    // 3. Move golden traveller marker along the exact Bezier route
-    let pt = DEOGHAR;
-    if (totalLen > 0) {
-      pt = routeGuide.getPointAtLength(routeProg * totalLen);
-    }
-    if (traveler) {
-      traveler.setAttribute('transform', `translate(${pt.x.toFixed(2)}, ${pt.y.toFixed(2)})`);
-      const showTraveler = routeProg > 0.015 && routeProg < 0.985;
-      traveler.style.opacity = showTraveler ? '1' : '0';
-    }
-
-    // 4. Synchronized camera pan & zoom across 3 phases
-    let focusX = DEOGHAR.x;
-    let focusY = DEOGHAR.y;
-    let scale  = 1.62;
-
-    if (p <= 0.18) {
-      // Phase 1: Focus on Deoghar, Jharkhand
-      const t = smoothstep(p / 0.18);
-      focusX = lerp(DEOGHAR.x - 10, DEOGHAR.x - 14, t);
-      focusY = lerp(DEOGHAR.y + 4, DEOGHAR.y + 10, t);
-      scale  = lerp(1.68, 1.48, t);
-    } else if (p <= 0.78) {
-      // Phase 2: Pull slightly wider & pan smoothly south following the traveler
-      const t = (p - 0.18) / 0.60;
-      const zoomDip = Math.sin(t * Math.PI); // pulls out mid-journey so India route shines
-      focusX = lerp(pt.x, CENTER.x + 8, zoomDip * 0.45);
-      focusY = lerp(pt.y, CENTER.y + 35, zoomDip * 0.25);
-      scale  = lerp(1.48, 1.56, t) - (zoomDip * 0.30);
-    } else {
-      // Phase 3: Zoom smoothly into Salem, Tamil Nadu
-      const t = smoothstep((p - 0.78) / 0.22);
-      focusX = lerp(SALEM.x + 6, SALEM.x + 4, t);
-      focusY = lerp(SALEM.y - 12, SALEM.y - 8, t);
-      scale  = lerp(1.56, 1.84, t);
+    // 3. Reveal milestone cities + fade dream arc
+    stopNodes.forEach((st) => {
+      const reveal = smooth(invLerp(st.frac - 0.12, st.frac - 0.02, travelT));
+      const fadeLate = 1 - smooth(invLerp(0.89, 0.97, p)) * 0.35;
+      st.el.style.opacity = (reveal * fadeLate).toFixed(3);
+    });
+    if (dreamArc) {
+      dreamArc.style.opacity = ((1 - smooth(invLerp(0.10, 0.28, p))) * 0.95).toFixed(3);
     }
 
-    const tx = CENTER.x - focusX * scale;
-    const ty = CENTER.y - focusY * scale;
-    camera.setAttribute('transform', `translate(${tx.toFixed(2)}, ${ty.toFixed(2)}) scale(${scale.toFixed(3)})`);
-
-    // 5. Floating decorative florals & city highlights
-    if (florals) {
-      const floralVis = clamp(Math.sin(routeProg * Math.PI) * 1.15, 0, 0.95);
-      const driftY = (0.5 - routeProg) * 16;
-      florals.style.opacity = floralVis.toFixed(2);
-      florals.setAttribute('transform', `translate(0, ${driftY.toFixed(2)})`);
+    // 4. Arrival golden bloom at Deoghar
+    const arrive = smooth(invLerp(0.73, 0.83, p));
+    if (arrivalHalo) {
+      arrivalHalo.setAttribute('r', (arrive * 66).toFixed(1));
+      arrivalHalo.setAttribute('opacity', (arrive * (1 - smooth(invLerp(0.92, 1.0, p)) * 0.35)).toFixed(3));
     }
 
-    if (deogharPin) {
-      deogharPin.style.opacity = p < 0.30 ? '1' : '0.45';
-    }
-    if (salemPin) {
-      salemPin.style.opacity = p > 0.72 ? '1' : '0.35';
-    }
+    // 5. Smooth camera pan & zoom across India (viewBox 1000 x 1132.3)
+    const viewCx = 500;
+    const viewCy = 566.15;
+    const overviewFx = 492;
+    const overviewFy = 640;
+    const overviewScale = 0.93;
 
-    // 6. Stage story caption cross-fade
-    if (p < 0.22) {
-      setStage(0);
+    let targetFx, targetFy, targetScale;
+    if (p < 0.12) {
+      targetFx = overviewFx;
+      targetFy = overviewFy;
+      targetScale = overviewScale;
     } else if (p < 0.78) {
-      setStage(1);
+      const followBlend = smooth(invLerp(0.12, 0.25, p));
+      const zoomMid = lerp(1.55, 1.82, smooth(invLerp(0.22, 0.56, p)));
+      targetFx = lerp(overviewFx, pt.x - 10, followBlend);
+      targetFy = lerp(overviewFy, pt.y + 10, followBlend);
+      targetScale = lerp(overviewScale, zoomMid, followBlend);
+    } else if (p < 0.89) {
+      const destBlend = smooth(invLerp(0.78, 0.86, p));
+      targetFx = lerp(pt.x - 10, deoghar.x - 12, destBlend);
+      targetFy = lerp(pt.y + 10, deoghar.y + 20, destBlend);
+      targetScale = lerp(1.82, 1.60, destBlend);
     } else {
-      setStage(2);
+      const outBlend = smooth(invLerp(0.89, 0.98, p));
+      targetFx = lerp(deoghar.x - 12, 495, outBlend);
+      targetFy = lerp(deoghar.y + 20, 632, outBlend);
+      targetScale = lerp(1.60, 0.95, outBlend);
     }
+
+    mapCamera.setAttribute(
+      'transform',
+      `translate(${viewCx.toFixed(1)}, ${viewCy.toFixed(1)}) scale(${targetScale.toFixed(4)}) translate(${(-targetFx).toFixed(1)}, ${(-targetFy).toFixed(1)})`
+    );
+
+    if (markerDeoghar) {
+      markerDeoghar.setAttribute('transform', `translate(${deoghar.x}, ${deoghar.y}) scale(${(1 + arrive * 0.22).toFixed(3)})`);
+    }
+    if (markerSalem) {
+      markerSalem.style.opacity = (1 - smooth(invLerp(0.55, 0.72, p)) * 0.28).toFixed(3);
+    }
+
+    // 6. Stage story copy transitions
+    if (p < 0.20) setStage(0);
+    else if (p < 0.48) setStage(1);
+    else if (p < 0.78) setStage(2);
+    else setStage(3);
   }
 
   function updateFromScroll() {
@@ -827,21 +920,72 @@ const JourneyMap = (() => {
   }
 
   function init() {
-    if (!track || !camera || !routeGuide || !maskPath) return;
+    if (!track || !mapCamera || !routeGhost || !routeActive) return;
 
-    totalLen = routeGuide.getTotalLength();
-    maskPath.style.strokeDasharray  = `${totalLen} ${totalLen}`;
-    maskPath.style.strokeDashoffset = `${totalLen}`;
+    const routePathStr = buildSmoothPath(WAYPOINTS, 0.22);
+    routeGhost.setAttribute('d', routePathStr);
+    routeActive.setAttribute('d', routePathStr);
+
+    const salem   = WAYPOINTS[0];
+    const deoghar = WAYPOINTS[WAYPOINTS.length - 1];
+    if (dreamArc) {
+      dreamArc.setAttribute('d', `M ${salem.x},${salem.y} Q ${salem.x - 18},${(salem.y + deoghar.y) * 0.5 - 24} ${deoghar.x},${deoghar.y}`);
+    }
+
+    // Build milestone waypoint pins once
+    const svgNS = 'http://www.w3.org/2000/svg';
+    stopNodes = [];
+    if (waypointLayer) {
+      waypointLayer.innerHTML = '';
+      WAYPOINTS.forEach((wp) => {
+        if (!featuredStops.includes(wp.name)) return;
+        const g = document.createElementNS(svgNS, 'g');
+        g.setAttribute('transform', `translate(${wp.x},${wp.y})`);
+        g.style.opacity = '0';
+        const c = document.createElementNS(svgNS, 'circle');
+        c.setAttribute('r', '4');
+        c.setAttribute('fill', '#fae08c');
+        c.setAttribute('stroke', '#1a0a28');
+        c.setAttribute('stroke-width', '1.4');
+        const t = document.createElementNS(svgNS, 'text');
+        t.textContent = wp.name;
+        const onRight = wp.name === 'Visakhapatnam' || wp.name === 'Bhubaneswar' || wp.name === 'Tirupati';
+        t.setAttribute('x', onRight ? '10' : '-10');
+        t.setAttribute('y', '4');
+        t.setAttribute('text-anchor', onRight ? 'start' : 'end');
+        t.setAttribute('font-family', 'Cormorant Garamond, Georgia, serif');
+        t.setAttribute('font-style', 'italic');
+        t.setAttribute('font-size', '14');
+        t.setAttribute('font-weight', '600');
+        t.setAttribute('fill', 'rgba(247, 235, 212, 0.92)');
+        t.setAttribute('paint-order', 'stroke');
+        t.setAttribute('stroke', 'rgba(18, 8, 28, 0.94)');
+        t.setAttribute('stroke-width', '3.5');
+        g.appendChild(c);
+        g.appendChild(t);
+        waypointLayer.appendChild(g);
+        stopNodes.push({ el: g, x: wp.x, y: wp.y, frac: 0 });
+      });
+    }
+
+    totalLen = routeActive.getTotalLength();
+    routeActive.style.strokeDasharray  = `${totalLen} ${totalLen}`;
+    routeActive.style.strokeDashoffset = `${totalLen}`;
+
+    stopNodes.forEach((st) => {
+      let bestDist = Infinity, bestL = 0;
+      for (let i = 0; i <= 240; i++) {
+        const l = (i / 240) * totalLen;
+        const pt = routeActive.getPointAtLength(l);
+        const d = Math.hypot(pt.x - st.x, pt.y - st.y);
+        if (d < bestDist) { bestDist = d; bestL = l; }
+      }
+      st.frac = bestL / totalLen;
+    });
 
     const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReduced) {
-      // Show completed journey map cleanly without scroll lock
-      maskPath.style.strokeDashoffset = '0';
-      camera.setAttribute('transform', 'translate(0, 0) scale(1)');
-      if (progFill) progFill.style.width = '100%';
-      if (scrollHint) scrollHint.classList.add('hidden');
-      if (traveler) traveler.style.opacity = '0';
-      setStage(2);
+      render(1);
       return;
     }
 
