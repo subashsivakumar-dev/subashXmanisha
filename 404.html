@@ -142,26 +142,16 @@
     <h1 class="error-code">404</h1>
     <h2 class="error-title">Invitation Page Not Found</h2>
     <p class="error-desc">
-      The page you are looking for may have moved or doesn't exist. Please choose an invitation below to join the celebration:
+      The page you are looking for may have moved or doesn't exist. Return below to open the wedding invitation:
     </p>
 
     <div class="links-list">
-      <a href="./" class="btn-route btn-main">✨ Home / Language Selection</a>
-      <a href="english/" class="btn-route">English Invitation</a>
-      <a href="tamil/" class="btn-route">தமிழ் அழைப்பிதழ் (Tamil)</a>
-      <a href="hindi/" class="btn-route">हिंदी निमंत्रण (Hindi)</a>
-      <a href="binary/" class="btn-route">01010011 (Binary Edition)</a>
+      <a href="./" class="btn-route btn-main">✨ Open Wedding Invitation</a>
     </div>
   </div>
 
   <script>
     if (window.location.protocol === 'file:') {
-      document.querySelectorAll('a[href$="/"]').forEach(function(a) {
-        var href = a.getAttribute('href');
-        if (href && !href.startsWith('http') && !href.startsWith('#')) {
-          a.setAttribute('href', href + 'index.html');
-        }
-      });
       var homeBtn = document.querySelector('.btn-main');
       if (homeBtn && homeBtn.getAttribute('href') === './') {
         homeBtn.setAttribute('href', 'index.html');

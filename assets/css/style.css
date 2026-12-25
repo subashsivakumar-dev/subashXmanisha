@@ -132,12 +132,12 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   overflow: hidden;
 }
 
-/* Soft ambient continuation of Envelope.png on tall/wide screens */
+/* Soft ambient continuation of Envelope.jpg on tall/wide screens */
 .envelope-overlay::before {
   content: '';
   position: absolute;
   inset: 0;
-  background-image: url('../images/Envelope.png');
+  background-image: url('../images/Envelope.jpg');
   background-size: cover;
   background-position: center;
   filter: blur(24px) brightness(0.35) saturate(1.1);
@@ -473,7 +473,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   gap: 4px;
   text-align: center;
   overflow: hidden;
-  padding: max(56px, calc(env(safe-area-inset-top, 0px) + 46px)) 0 14px;
+  padding: max(44px, calc(env(safe-area-inset-top, 0px) + 36px)) 0 14px;
   box-sizing: border-box;
 }
 
@@ -1263,7 +1263,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   flex-direction: column;
   justify-content: space-between;
   gap: 10px;
-  padding: max(56px, calc(env(safe-area-inset-top, 0px) + 46px)) 16px max(16px, env(safe-area-inset-bottom, 12px));
+  padding: max(44px, calc(env(safe-area-inset-top, 0px) + 36px)) 16px max(16px, env(safe-area-inset-bottom, 12px));
   box-sizing: border-box;
 }
 
@@ -1839,7 +1839,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 
 .timeline-dot-icon { font-size: 22px; }
 
-.timeline-content { flex: 1; }
+.timeline-content { flex: 1; min-width: 0; }
 
 .timeline-card {
   background: var(--ivory-dark);
@@ -3258,71 +3258,19 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   }
 }
 
-/* ── 20. BACK TO LANGUAGE SELECTION FLOATING PILL ───────── */
-.back-home-pill {
-  position: fixed;
-  top: max(14px, env(safe-area-inset-top));
-  left: 14px;
-  z-index: 8888;
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 8px 15px;
-  border-radius: var(--radius-pill);
-  background: rgba(30, 10, 20, 0.78);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(212, 175, 55, 0.55);
-  color: var(--gold-light);
-  font-family: var(--font-body);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.6px;
-  text-decoration: none;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4), 0 0 12px rgba(212, 175, 55, 0.25);
-  transition: var(--transition);
-  opacity: 0.9;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.back-home-pill:hover {
-  opacity: 1;
-  transform: translateY(-1px);
-  border-color: rgba(245, 231, 178, 0.95);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5), 0 0 18px rgba(212, 175, 55, 0.45);
-  color: #FFFDF8;
-}
-
-.back-home-arrow {
-  font-size: 13px;
-  line-height: 1;
-  transition: transform 0.25s ease;
-}
-
-.back-home-pill:hover .back-home-arrow {
-  transform: translateX(-2px);
-}
-
 @media (min-width: 500px) {
-  .back-home-pill {
-    left: calc(50% - (var(--container-max) / 2) + 16px);
-  }
   .audio-toggle,
   .scroll-top {
     right: calc(50% - (var(--container-max) / 2) + 16px);
   }
 }
 
-/* ── 21. SMALL MOBILE & INDIC SCRIPT REFINEMENTS ────────── */
+/* ── 20. SMALL MOBILE REFINEMENTS ────────────────────────── */
 @media (max-width: 375px) {
   .audio-toggle {
     width: 44px;
     height: 44px;
     font-size: 19px;
-  }
-  .back-home-pill {
-    padding: 7px 12px;
-    font-size: 10.5px;
   }
   .section-header {
     padding: 26px 16px 18px;
@@ -3332,6 +3280,36 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   }
   .scratch-message {
     padding: 32px 16px 76px;
+  }
+  .timeline-item {
+    gap: 12px;
+  }
+  .timeline-dot {
+    width: 44px;
+    height: 44px;
+  }
+  .timeline-dot-icon {
+    font-size: 19px;
+  }
+  .timeline-connector {
+    margin: 6px 0 6px 21px;
+  }
+  .timeline-card {
+    padding: 16px 14px;
+  }
+  .venue-card {
+    padding: 14px 16px;
+    gap: 12px;
+  }
+  .venue-icon {
+    font-size: 30px;
+  }
+  .travel-toggle {
+    padding: 14px;
+    gap: 10px;
+  }
+  .story-slide {
+    flex: 0 0 86%;
   }
 }
 
@@ -3349,36 +3327,4 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 .parent-name {
   overflow-wrap: break-word;
   word-break: break-word;
-}
-
-/* Preserve clean Tamil & Devanagari matra/ligature spacing */
-:lang(ta) .journey-title,
-:lang(ta) .journey-stage-heading,
-:lang(ta) .section-title,
-:lang(ta) .family-name,
-:lang(ta) .family-badge-label,
-:lang(ta) .parent-role,
-:lang(ta) .timeline-badge,
-:lang(ta) .timeline-event,
-:lang(ta) .scratch-msg-title,
-:lang(ta) .scratch-hint,
-:lang(ta) .slide-chapter,
-:lang(ta) .slide-title,
-:lang(ta) .footer-title,
-:lang(ta) .footer-warmly strong,
-:lang(hi) .journey-title,
-:lang(hi) .journey-stage-heading,
-:lang(hi) .section-title,
-:lang(hi) .family-name,
-:lang(hi) .family-badge-label,
-:lang(hi) .parent-role,
-:lang(hi) .timeline-badge,
-:lang(hi) .timeline-event,
-:lang(hi) .scratch-msg-title,
-:lang(hi) .scratch-hint,
-:lang(hi) .slide-chapter,
-:lang(hi) .slide-title,
-:lang(hi) .footer-title,
-:lang(hi) .footer-warmly strong {
-  letter-spacing: 0.3px;
 }

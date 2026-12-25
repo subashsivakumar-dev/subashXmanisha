@@ -750,7 +750,7 @@ const JourneyMap = (() => {
     { name: 'Jamtara',       state: 'Jharkhand',      x: 628.3, y: 527.1 },
     { name: 'Deoghar',       state: 'Jharkhand',      x: 625.0, y: 508.6 }
   ];
-  const TOTAL_KM = 2085;
+  const TOTAL_KM = 2120;
   const featuredStops = ['Tirupati', 'Vijayawada', 'Visakhapatnam', 'Bhubaneswar', 'Kharagpur', 'Asansol'];
 
   let totalLen   = 0;
