@@ -1745,6 +1745,14 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 
 .cal-day.empty { background: transparent; }
 
+.cal-day.highlight-haldi {
+  background: rgba(245, 198, 84, 0.22);
+  color: #FFE49E;
+  border: 1px dashed rgba(245, 198, 84, 0.78);
+  font-weight: 700;
+  font-size: 13.5px;
+}
+
 .cal-day.highlight-reception {
   background: rgba(212, 175, 55, 0.24);
   color: var(--gold-pale);
@@ -1786,6 +1794,11 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   height: 8px;
   border-radius: 50%;
   display: inline-block;
+}
+
+.cal-legend-dot.haldi {
+  background: rgba(245, 198, 84, 0.4);
+  border: 1px dashed #F5C654;
 }
 
 .cal-legend-dot.reception {
@@ -2661,7 +2674,33 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 
 /* ── 13. STORY CAROUSEL ──────────────────────────────────── */
 .story-section { padding: 0 0 32px; }
-.story-section .section-header { padding: 32px 24px 16px; }
+.story-section .section-header { padding: 32px 24px 20px; }
+
+.story-intro-lead {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(16px, 4.1vw, 18.5px);
+  font-weight: 600;
+  color: var(--burgundy);
+  line-height: 1.4;
+  margin: 8px auto 10px;
+  max-width: 36ch;
+}
+
+.story-intro-text {
+  font-family: var(--font-serif);
+  font-size: clamp(13.5px, 3.4vw, 15px);
+  color: var(--charcoal-light);
+  line-height: 1.6;
+  max-width: 40ch;
+  margin: 0 auto 8px;
+}
+
+.story-intro-text:last-child {
+  margin-bottom: 0;
+  font-style: italic;
+  color: var(--text-gold);
+}
 
 .carousel-wrapper {
   position: relative;
