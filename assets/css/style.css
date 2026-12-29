@@ -1248,8 +1248,8 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 
 .journey-scroll-track {
   position: relative;
-  height: 310vh;
-  min-height: 2150px;
+  height: 190vh;
+  min-height: 1320px;
 }
 
 .journey-sticky-stage {
@@ -3120,16 +3120,9 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 .footer-made {
   font-family: var(--font-body);
   font-size: 12px;
-  color: rgba(255,255,255,0.4);
-  margin-bottom: 4px;
+  color: rgba(255,255,255,0.48);
+  margin-bottom: 0;
   letter-spacing: 0.5px;
-}
-
-.footer-year {
-  font-family: var(--font-body);
-  font-size: 11px;
-  color: rgba(212,175,55,0.3);
-  letter-spacing: 1px;
 }
 
 /* ── 15. SCROLL TO TOP ───────────────────────────────────── */
